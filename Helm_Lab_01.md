@@ -66,6 +66,11 @@ $ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
 ```bash
 mv linux-amd64/helm /usr/local/bin/helm
 ```
+* Test to ensure the version you installed is up-to-date
+```bash
+helm version
+version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6e2a28b6", GitTreeState:"clean", GoVersion:"go1.13.4"}
+```
 
 <p align="center">
 <img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
