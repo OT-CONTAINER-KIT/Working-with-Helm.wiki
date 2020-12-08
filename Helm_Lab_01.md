@@ -67,9 +67,8 @@ $ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
 mv linux-amd64/helm /usr/local/bin/helm
 ```
 
-<p align="left">
-  <img width="550" height="300" img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/3.PNG">
-  <img width="550" height="300" align="right" img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/4.PNG">
+<p align="center">
+<img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
 </p>
 
 
