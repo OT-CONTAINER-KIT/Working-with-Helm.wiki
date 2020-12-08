@@ -64,11 +64,11 @@ $ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
 
 * Find the helm binary in the unpacked directory, and move it to its desired destination
 ```bash
-mv linux-amd64/helm /usr/local/bin/helm
+$ mv linux-amd64/helm /usr/local/bin/helm
 ```
 * Test to ensure the version you installed is up-to-date
 ```bash
-helm version
+$ helm version
 version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6e2a28b6", GitTreeState:"clean", GoVersion:"go1.13.4"}
 ```
 
