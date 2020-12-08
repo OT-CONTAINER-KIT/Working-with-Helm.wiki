@@ -1,69 +1,144 @@
-## Applications
+# Helm Lab 01
+
+Here we will be : 
 
 ```bash
-* To use a publically available Helm Chart(V3)
+* Installing Helm
 
-* We will be installing MySQL
+* We will be installing MySQL using Helm
 ```
-### Guide
 
-* To install Helm : Run the followings to install tar.gz file, untar it and then move the documentation script to environment path so that application can be accessible system-wide.
+## Before You Begin
 
+### Prerequisites 
+
+* Kubectl 
+
+* Helm
+
+### Installing Kubectl 
+
+<p> Allows us to run commands against Kubernetes clusters to deploy applications, inspect and manage cluster resources, and view logs. </p>
+
+We can follow the instructions from [Install and Set Up kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/). We'll install kubectl binary with curl:
+
+* Download the latest release with the command:
+```bash
+$ curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
+```
+* Make the kubectl binary executable.
+```bash
+$ chmod +x ./kubectl
+```
+* Move the binary in to your PATH.
+```bash
+$ sudo mv ./kubectl /usr/local/bin/kubectl
+```
+* Test to ensure the version you installed is up-to-date
+```bash
+$ kubectl version --client
+Client Version: version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.4", 
+GitCommit:"d360454c9bcd1634cf4cc52d1867af5491dc9c5f", GitTreeState:"clean", 
+BuildDate:"2020-11-11T13:17:17Z", GoVersion:"go1.15.2", Compiler:"gc", Platform:"linux/amd64"}
+```
+### Installing Helm
+
+<p> Helm is a tool for managing Kubernetes charts. Charts are packages of pre-configured Kubernetes resources. </p>
+Helm CLI can be installed either from source, or from pre-built binary releases. This guide shows how to install the Helm CLI using pre-built helm binary.
+
+#### From the Binary Releases
+
+<p> Every release of Helm provides binary releases for a variety of OSes. These binary versions can be manually downloaded and installed. </p>
+
+* Download your [desired version](https://github.com/helm/helm/releases) , here we going with v3.0.0
+
+* Download the release with the command
 ```bash
 $ wget https://get.helm.sh/helm-v3.0.0-linux-amd64.tar.gz
+```
 
+* Unpack it  
+```bash
 $ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
-
-$ cd linux-amd64
-
-$ mv helm /usr/bin/
 ```
 
-* Add and Update Helm Repo where we can find out multiple local catalog of available helm charts
+* Find the helm binary in the unpacked directory, and move it to its desired destination
+```bash
+mv linux-amd64/helm /usr/local/bin/helm
+```
 
+<p align="left">
+  <img width="550" height="300" img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/3.PNG">
+  <img width="550" height="300" align="right" img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/4.PNG">
+</p>
+
+
+
+## Initialize a Helm Chart Repository
+
+**Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Bitnami Library 
 
 ```bash
-helm repo add stable https://charts.helm.sh/stable
+$ helm repo add bitnami https://charts.bitnami.com/bitnami
 
-helm repo update
+$ helm repo update  # Make sure we get the latest list of charts
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/1.PNG">
+</p>
 
-* View information about your chart(MySql)
+
+**Step 2:** Once this is added, you will be able to list the charts you can install
+```bash
+$ helm repo list
+
+$ helm search repo bitnami
+```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/2.PNG">
+</p>
+
+## Create NameSpace
 
 ```bash
-helm show chart stable/mysql
+$ kubectl create namespace <Team Namespace>
 ```
 
-* To install chart
+## Install an Example Chart
+
+**We will go with mysql**
+
+**Step 1:**  To install chart, install a chart using command
+```bash
+$ helm install mysql bitnami/mysql --namespace <Team NameSpace>
+```
+
+**Step 2:** To List charts installed and Show values
+```bash
+$ helm list --namespace <Team Namespace>
+
+$ helm show values bitnami/mysql | head
+```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/5.PNG">
+</p>
+
+## Upgrading the chart
+
+If you need to make a change with the values, or make another adjustment
 
 ```bash
-helm install <release-name> <repo>/<name>
-Use : helm install mysql stable/mysql --namespace <name given to created namspaces>
+$ helm upgrade mysql bitnami/mysql --namespace <Team NameSpace>
 ```
 
-* To List
+## Uninstall a Release
 
+To uninstall a release, use the helm uninstall command:
 ```bash
-helm list <this will list the deployed ones in default namespace>
-helm list --namespace <name given to created namspaces>
+$ helm uninstall mysql
+
+$ helm list --name <Team NameSpace>   # To check which we installed is removed. 
 ```
 
-* To show values
 
-```bash
-helm show values stable/mysql
-```
-
-* To upgrade
-
-```bash
-helm upgrade mysql stable/mysql --namespace <name given to created namspaces>
-```
-
-* To Uninstall
-
-```bash
-helm uninstall <release-name>
-Use : helm uninstall mysql
-```
 
