@@ -5,7 +5,7 @@ Here we will be :
 ```bash
 * Installing Helm
 
-* We will be installing MySQL using Helm
+* And installing MySQL using Helm
 ```
 
 ## Before You Begin
