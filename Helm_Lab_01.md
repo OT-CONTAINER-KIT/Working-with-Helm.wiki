@@ -44,19 +44,20 @@
 ```
 ### Guide
 
-* To install Helm
+* To install Helm : Run the followings to install tar.gz file, untar it and then move the documentation script to environment path so that application can be accessible system-wide.
 
 ```bash
-wget https://get.helm.sh/helm-v3.0.0-linux-amd64.tar.gz
+$ wget https://get.helm.sh/helm-v3.0.0-linux-amd64.tar.gz
 
-tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
+$ tar -xvzf helm-v3.0.0-linux-amd64.tar.gz
 
-cd linux-amd64
+$ cd linux-amd64
 
-mv helm /usr/bin/
+$ mv helm /usr/bin/
 ```
 
-* Add and Update Repo
+* Add and Update Helm Repo where we can find out multiple local catalog of available helm charts
+
 
 ```bash
 helm repo add stable https://charts.helm.sh/stable
