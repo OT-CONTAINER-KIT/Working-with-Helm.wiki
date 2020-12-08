@@ -3,7 +3,7 @@
 # Helm Lab 01
 
 <p align="center">
-  <img width="460" height="300" src="Images/helm.png">
+  <img width="460" height="300" img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/helm.png">
 </p>
 
 ----
