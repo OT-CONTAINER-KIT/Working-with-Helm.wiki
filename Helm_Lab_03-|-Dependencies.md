@@ -130,7 +130,7 @@ redis:
     persistence:
       enabled: false
 ```
-
+Please note at the end of the values.yaml file we have added values that would be used by dependent helm charts
 ### Updating Deployment file
 
 Update the file inside ```gowebapp/templates/deployment.yaml```
@@ -178,7 +178,7 @@ spec:
           - name: REDIS_PORT
             value: "6379"
 ```
-
+Please note that we have provided Redis & MySQL connection details as an environment variables
 Once the deployment is updated, upgrade the deployment
 
 ```shell
