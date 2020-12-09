@@ -15,7 +15,7 @@ We can initialize the helm chart directory by command:-
 helm create gowebapp
 ```
 
-![](https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/master/screenshots/helm-init.png)
+![](https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/main/screenshots/helm-init.png)
 
 Check the structure of generated helm chart directory by:-
 
