@@ -150,3 +150,14 @@ $ kubectl get ingress -n <your_team_namespace>
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/7.PNG">
 </p>
+
+To check on web enter the details in ```/etc/hosts file``` depicting hostname and IP Address:-
+
+```bash
+# localhost name resolution is handled within DNS itself.
+#       127.0.0.1       localhost
+#       ::1             localhost
+91.211.152.138 ethanhunt.com
+```
+
+**But you might not see the Web UI here as it is depending on database which is not letting UI to come Up. This issue will resolved in comin Lab.**
