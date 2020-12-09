@@ -39,6 +39,9 @@ $ helm create gowebapp
 
 $ tree gowebapp # Check the structure of generated helm chart directory
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/6.PNG">
+</p>
 
 ## Replacing Kubernetes manifests
 
@@ -142,3 +145,6 @@ $ helm ls --namespace <your_team_namespace>
 $ kubectl get pods -n <your_team_namespace>
 $ kubectl get ingress -n <your_team_namespace>
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/7.PNG">
+</p>
