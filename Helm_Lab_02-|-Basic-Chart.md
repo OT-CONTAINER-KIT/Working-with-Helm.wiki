@@ -32,6 +32,12 @@ The ```Chart.yaml``` file contains a description of the chart.
 
 ## Time to start
 
+## Set team namespace as default namespace
+```
+$ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
+i.e kubectl config set-context $(kubectl config current-context) --namespace=ethanhunt 
+```
+
 ## Initializing a helm chart directory
 
 We can initialize the helm chart directory by command: 
@@ -39,7 +45,7 @@ We can initialize the helm chart directory by command:
 ```bash
 $ helm create gowebapp
 $ brew install tree
-$ tree gowebapp # Check the structure of generated helm chart directory
+$ tree gowebapp # Check the structure of the generated helm chart directory
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/6.PNG">
@@ -139,15 +145,15 @@ $ rm -rf gowebapp/templates/hpa.yaml
 We can deploy the locally created helm chart by:-
 
 ```bash
-$ helm install goweb-app gowebapp --namespace <your_team_namespace>
+$ helm install goweb-app gowebapp
 ```
 
 Verify the deployment by:-
 
 ```bash
-$ helm ls --namespace <your_team_namespace>
-$ kubectl get pods -n <your_team_namespace>
-$ kubectl get ingress -n <your_team_namespace>
+$ helm ls 
+$ kubectl get pods 
+$ kubectl get ingress 
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/7.PNG">
@@ -156,10 +162,7 @@ $ kubectl get ingress -n <your_team_namespace>
 To check on web enter the details in ```/etc/hosts file``` depicting hostname and IP Address:-
 
 ```bash
-# localhost name resolution is handled within DNS itself.
-#       127.0.0.1       localhost
-#       ::1             localhost
 91.211.152.138 ethanhunt.com
 ```
 
-**But you might not see the Web UI here as it is depending on database which is not letting UI to come Up. This issue will resolved in coming Lab.**
+**But you might not see the Web UI here as it depends on the database which is not letting UI come Up. This issue will be resolved in the coming Lab.**
