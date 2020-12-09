@@ -181,16 +181,22 @@ spec:
 Please note that we have provided Redis & MySQL connection details as an environment variables
 Once the deployment is updated, upgrade the deployment
 
+### Set team namespace as default namespace
+```
+$ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
+i.e kubectl config set-context $(kubectl config current-context) --namespace=ethanhunt 
+```
+
 ```shell
-$ helm upgrade goweb-app gowebapp --namespace <your_team_namespace>
+$ helm upgrade goweb-app gowebapp 
 ```
 
 Verify the deployment by:-
 
 ```shell
-$ helm ls --namespace <your_team_namespace>
-$ kubectl get pods --namespace <your_team_namespace>
-$ kubectl get ingress --namespace <your_team_namespace>
+$ helm ls 
+$ kubectl get pods 
+$ kubectl get ingress 
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/10.PNG">
