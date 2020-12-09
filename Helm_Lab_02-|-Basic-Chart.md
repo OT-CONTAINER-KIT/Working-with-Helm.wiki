@@ -134,7 +134,6 @@ Once the files are replaced, remove the extra files
 ```shell
 rm -rf app/templates/tests
 rm -rf app/templates/serviceaccount.yaml
-rm -rf 
 ```
 
 ### Deploying the created helm chart
