@@ -162,3 +162,116 @@ mysql-svc    ClusterIP   192.168.174.136   <none>        3306/TCP   15s
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/15.PNG">
 </p>
 
+## Creating the Pod and Service file for application deployment
+
+* ```Step 1:``` Create file deployment.yaml
+
+```bash
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: app
+  name: goweb-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app
+    spec:
+      containers:
+      - env:
+        - name: DB_URL
+          value: mysql-svc
+        - name: DB_PORT
+          value: "3306"
+        - name: DB_USER
+          value: root
+        - name: DB_PASSWORD
+          value: password
+        image: opstreedevops/ot-go-webapp-master:1.0-15
+        name: goweb-app
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+```
+
+* ```Step 2:``` Now applying the pod using YAML file
+
+```bash
+$ kubectl apply -f deployment.yaml
+```
+
+* ```Step 3:``` Now creating the service YAML file
+
+Create deployment-svc.yaml file
+
+```bash
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/name: app
+  name: goweb-app
+spec:
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: app
+  type: ClusterIP
+```
+
+* ```Step 4:``` Now applying the service file
+
+```bash
+$ kubectl apply -f deployment-svc.yaml 
+```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/16.PNG">
+</p>
+
+## Creating Ingress YAML file
+
+* ```Step 1:``` Create file ingress.yaml
+
+```bash
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  labels:
+    app.kubernetes.io/name: app
+  name: goweb-app
+spec:
+  rules:
+  - host: opstree.com
+    http:
+      paths:
+      - backend:
+          serviceName: goweb-app
+          servicePort: 8080
+        path: /
+        pathType: ImplementationSpecific
+```
+
+* ```Step 2:``` Now applying the ingress using YAML file
+```bash
+$ kubectl apply -f ingress.yaml
+```
+
+To check on web enter the details in /etc/hosts file depicting hostname and IP Address:-
+
+```bash
+91.211.152.138 opstree.com
+```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/18.PNG">
+</p>
+
