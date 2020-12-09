@@ -38,13 +38,12 @@ We can initialize the helm chart directory by command:
 
 ```bash
 $ helm create gowebapp
-
+$ brew install tree
 $ tree gowebapp # Check the structure of generated helm chart directory
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/6.PNG">
 </p>
-
 ## Replacing Kubernetes manifests
 
 In the app directory replace the manifests file by these files
