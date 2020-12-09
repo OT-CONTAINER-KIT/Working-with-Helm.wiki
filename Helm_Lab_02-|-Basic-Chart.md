@@ -12,7 +12,7 @@ In this lab, we will create a helm chart for application deployment.
 We can initialize the helm chart directory by command:-
 
 ```shell
-helm create app
+helm create gowebapp
 ```
 
 ![](https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/master/screenshots/helm-init.png)
@@ -48,27 +48,27 @@ In the app directory replace the manifests file by these files
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-app
+  name: goweb-app
   labels:
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: nginx
+    app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
 spec:
   replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: app
-      app.kubernetes.io/instance: nginx
+      app.kubernetes.io/instance: goweb-app
   template:
     metadata:
       labels:
         app.kubernetes.io/name: app
-        app.kubernetes.io/instance: nginx
+        app.kubernetes.io/instance: goweb-app
     spec:
-      serviceAccountName: nginx-app
+      serviceAccountName: goweb-app
       containers:
-        - name: app
-          image: "nginx:1.16.0"
+        - name: goweb-app
+          image: "opstreedevops/ot-go-webapp-master:1.0-15"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -90,10 +90,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: nginx-app
+  name: goweb-app
   labels:
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: nginx
+    app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
 spec:
   type: ClusterIP
@@ -104,7 +104,7 @@ spec:
       name: http
   selector:
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: nginx
+    app.kubernetes.io/instance: goweb-app
 ```
 
 - ingress.yaml
@@ -113,10 +113,10 @@ spec:
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
-  name: nginx-app
+  name: goweb-app
   labels:
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: nginx
+    app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
 spec:
   rules:
@@ -125,7 +125,7 @@ spec:
         paths:
           - path: /
             backend:
-              serviceName: nginx-app
+              serviceName: goweb-app
               servicePort: 80
 ```
 
