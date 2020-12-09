@@ -1,4 +1,4 @@
-# Lab 0
+# Helm_Lab_0
 
 ## Deploying app on Kubernetes
 
@@ -10,11 +10,15 @@ OK, so now that we’ve got the basics out of the way, let’s look at putting t
 
 ## Creating the MySql Pod YAML file
 
-* ```Step 1:``` Create file sql.yaml
-
+* ```Step 1:``` Create file mysql.yaml 
 ```bash
-vi sql.yaml  # Add below yaml content in the file
+Here we creating MySql pod as a micro service keeping environment variable of database as: 
+
+* MYSQL_ROOT_PASSWORD:password
+* MYSQL_USER:root
+* MYSQL_DATABASE:employeedb
 ```
+       
 
 ```yaml
 apiVersion: apps/v1
@@ -51,13 +55,19 @@ spec:
 * ```Step 2:``` Now applying the pod using YAML file
 
 ```bash
-kubectl apply -f sql.yaml
+$ kubectl apply -f mysql.yaml
+deployment.apps/mysql created
 ```
 * ```Step 3:``` Verify the pod is up and running
 
 ```bash
-kubectl get pods
+$ kubectl get pods
+
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-68cdc487d5-d2w9l   1/1     Running   0          28s
 ``` 
+
+
 
 
 
