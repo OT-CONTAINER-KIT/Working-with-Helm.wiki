@@ -1,5 +1,7 @@
 ## Helm_Lab_03 | Dependencies
 
+We saw in the previous Lab, as our UI was not accessible or up as it has some dependencies which were not installed. In this lab will be resolving all the dependencies required.
+
 ### Context
 - Deploy an application which is the combination of 1 MS, 1 Database(MySQL) and 1 Caching Engine(Redis)
 - gowebapp will be dependent on MySQL and Redis Helm chart
@@ -189,4 +191,9 @@ $ kubectl get ingress --namespace <your_team_namespace>
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/10.PNG">
+</p>
+
+**Here is our application up and running fine with running databases. So just start making entries.**
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/11.PNG">
 </p>
