@@ -80,7 +80,7 @@ version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6
 
 ## Initialize a Helm Chart Repository
 
-**Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Bitnami Library 
+**Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Stable Library 
 
 ```bash
 $ helm repo add stable https://charts.helm.sh/stable
