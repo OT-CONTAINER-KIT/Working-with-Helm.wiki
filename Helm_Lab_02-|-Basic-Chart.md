@@ -20,9 +20,9 @@ helm create gowebapp
 Check the structure of generated helm chart directory by:-
 
 ```shell
-tree app
+tree gowebapp
 
-app
+gowebapp
 ├── charts
 ├── Chart.yaml
 ├── templates
@@ -72,16 +72,8 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
-              containerPort: 80
+              containerPort: 8080
               protocol: TCP
-          livenessProbe:
-            httpGet:
-              path: /
-              port: http
-          readinessProbe:
-            httpGet:
-              path: /
-              port: http
 ```
 
 - service.yaml
@@ -98,7 +90,7 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 80
+    - port: 8080
       targetPort: http
       protocol: TCP
       name: http
@@ -126,7 +118,7 @@ spec:
           - path: /
             backend:
               serviceName: goweb-app
-              servicePort: 80
+              servicePort: 8080
 ```
 
 Once the files are replaced, remove the extra files
@@ -141,7 +133,7 @@ rm -rf app/templates/serviceaccount.yaml
 We can deploy the locally created helm chart by:-
 
 ```shell
-helm install nginx ./app/ --namespace <your_team_namespace>
+helm install gowebapp ./app/ --namespace <your_team_namespace>
 ```
 
 Verify the deployment by:-
