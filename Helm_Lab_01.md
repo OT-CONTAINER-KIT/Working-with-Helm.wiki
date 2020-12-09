@@ -12,35 +12,8 @@ Here we will be :
 
 ### Prerequisites 
 
-* Kubectl 
-
 * Helm
 
-### Installing Kubectl 
-
-<p> Allows us to run commands against Kubernetes clusters to deploy applications, inspect and manage cluster resources, and view logs. </p>
-
-We can follow the instructions from [Install and Set Up kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/). We'll install kubectl binary with curl:
-
-* Download the latest release with the command:
-```bash
-$ curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
-```
-* Make the kubectl binary executable.
-```bash
-$ chmod +x ./kubectl
-```
-* Move the binary in to your PATH.
-```bash
-$ sudo mv ./kubectl /usr/local/bin/kubectl
-```
-* Test to ensure the version you installed is up-to-date
-```bash
-$ kubectl version --client
-Client Version: version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.4", 
-GitCommit:"d360454c9bcd1634cf4cc52d1867af5491dc9c5f", GitTreeState:"clean", 
-BuildDate:"2020-11-11T13:17:17Z", GoVersion:"go1.15.2", Compiler:"gc", Platform:"linux/amd64"}
-```
 ### Installing Helm
 
 <p> Helm is a tool for managing Kubernetes charts. Charts are packages of pre-configured Kubernetes resources. </p>
