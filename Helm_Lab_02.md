@@ -1,8 +1,11 @@
 # Helm Lab 02
 
-<p> In this section of the lab, we'll create a chart and then add a first template. The chart we created here will be used throughout the rest of the lab. </p>
+<p> In this section of the lab, we'll create a helm chart for application deployement. The chart we created here will be used throughout the rest of the lab. </p>
 
-To get going, let's take a brief look at a Helm chart.
+* Helm chart to deploy a basic app
+* Walkthrough of various Kubernetes manifests we will be creating
+
+**To get going, let's take a brief look at a Helm chart.**
 
 ## Charts
 
@@ -26,3 +29,116 @@ The ```templates/``` directory is for template files. When Helm evaluates a char
 The ```values.yaml``` file is also important to templates. This file contains the default values for a chart. These values may be overridden by users during ```helm install``` or ```helm upgrade```
 
 The ```Chart.yaml``` file contains a description of the chart. 
+
+## Initializing a helm chart directory
+
+We can initialize the helm chart directory by command: 
+
+```bash
+$ helm create gowebapp
+
+$ tree gowebapp # Check the structure of generated helm chart directory
+```
+
+## Replacing Kubernetes manifests
+
+In the app directory replace the manifests file by these files
+
+* deployment.yaml
+
+```bash
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goweb-app
+  labels:
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: goweb-app
+    app.kubernetes.io/version: "1.16.0"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+      app.kubernetes.io/instance: goweb-app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app
+        app.kubernetes.io/instance: goweb-app
+    spec:
+      containers:
+        - name: goweb-app
+          image: "opstreedevops/ot-go-webapp-master:1.0-15"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+```
+* service.yaml
+
+```bash
+apiVersion: v1
+kind: Service
+metadata:
+  name: goweb-app
+  labels:
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: goweb-app
+    app.kubernetes.io/version: "1.16.0"
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: goweb-app
+```
+* ingress.yaml
+
+```bash
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: goweb-app
+  labels:
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: goweb-app
+    app.kubernetes.io/version: "1.16.0"
+spec:
+  rules:
+    - host: "<your_team_name>.training.local"
+      http:
+        paths:
+          - path: /
+            backend:
+              serviceName: goweb-app
+              servicePort: 8080
+```
+
+Once the files are replaced, remove the extra files
+
+```bash
+$ rm -rf gowebapp/templates/tests
+$ rm -rf gowebapp/templates/serviceaccount.yaml
+```
+
+## Deploying the created helm chart
+
+We can deploy the locally created helm chart by:-
+
+```bash
+$ helm install myapp gowebapp -namespace <Team NameSpace>
+```
+
+Verify the deployment by:-
+
+```bash
+$ helm ls --namespace <your_team_namespace>
+$ kubectl get pods -n <your_team_namespace>
+$ kubectl get ingress -n <your_team_namespace>
+```
