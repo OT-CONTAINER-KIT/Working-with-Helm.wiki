@@ -83,8 +83,7 @@ version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6
 **Step 1:** Once you have Helm ready, you can add a chart repository, you can choose your desired one from [artifacts hub.](https://artifacthub.io/) Here we are going with Bitnami Library 
 
 ```bash
-$ helm repo add bitnami https://charts.bitnami.com/bitnami
-
+$ helm repo add stable https://charts.helm.sh/stable
 $ helm repo update  # Make sure we get the latest list of charts
 ```
 <p align="center">
@@ -96,7 +95,7 @@ $ helm repo update  # Make sure we get the latest list of charts
 ```bash
 $ helm repo list
 
-$ helm search repo bitnami
+$ helm search repo stable
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/2.PNG">
@@ -114,14 +113,14 @@ $ kubectl create namespace <Team Namespace>
 
 **Step 1:**  To install chart, install a chart using command
 ```bash
-$ helm install mysql bitnami/mysql --namespace <Team NameSpace>
+$ helm install mysql stable/mysql --namespace <Team NameSpace>
 ```
 
 **Step 2:** To List charts installed and Show values
 ```bash
 $ helm list --namespace <Team Namespace>
 
-$ helm show values bitnami/mysql | head
+$ helm show values stable/mysql | head
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/5.PNG">
@@ -132,7 +131,7 @@ $ helm show values bitnami/mysql | head
 If you need to make a change with the values, or make another adjustment
 
 ```bash
-$ helm upgrade mysql bitnami/mysql --namespace <Team NameSpace>
+$ helm upgrade mysql stable/mysql --namespace <Team NameSpace>
 ```
 
 ## Uninstall a Release
