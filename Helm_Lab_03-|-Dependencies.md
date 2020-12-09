@@ -6,7 +6,7 @@
 
 ### Creating dependencies in Helm chart
 
-Update the Charts.yaml file in gowebapp/ folder
+* Update the ```Charts.yaml``` file in ```gowebapp/``` directory
 
 ```yaml
 apiVersion: v2
@@ -18,31 +18,95 @@ appVersion: 1.16.0
 dependencies:
 - name: mysql
   version: "1.6.9"
-  repository: "https://charts.helm.sh/stable"
+  repository: "  "
 - name: redis
   version: "10.5.7"
   repository: "https://charts.helm.sh/stable"
 ```
 
-List dependencies by:-
+* List dependencies by:-
 
 ```shell
-helm dependency list
+$ helm dependency list
 ```
 
-Download dependencies by:-
+* Download dependencies by:-
 
 ```shell
-helm dependency update
+$ helm dependency update
 ```
-
-![](https://github.com/OT-CONTAINER-KIT/Working-with-Helm/raw/main/screenshots/chart-download.png)
 
 ### Update values file
 
-Update the values file inside gowebapp/ folder and add this section
+Update the values file inside ```gowebapp/``` folder 
 
 ```yaml
+# Default values for app.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name:
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: chart-example.local
+      paths: []
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
 mysql:
   mysqlDatabase: employeedb
   mysqlRootPassword: password
@@ -58,9 +122,9 @@ redis:
       enabled: false
 ```
 
-### Updating Deployment file for OT Go WebApp
+### Updating Deployment file
 
-- gowebapp/templates/deployment.yaml
+Update the file inside ```gowebapp/templates/deployment.yaml```
 
 ```yaml
 apiVersion: apps/v1
@@ -109,11 +173,14 @@ spec:
 Once the deployment is updated, upgrade the deployment
 
 ```shell
-helm upgrade gowebapp ./gowebapp/ --namespace <your_team_namespace>
+$ helm upgrade myapp gowebapp --namespace <your_team_namespace>
 ```
 
-Verify it
+Verify the deployment by:-
 
 ```shell
-helm ls --namespace <your_team_namespace>
+$ helm ls --namespace <your_team_namespace>
+$ kubectl get pods --namespace <your_team_namespace>
+$ kubectl get ingress --namespace <your_team_namespace>
 ```
+
