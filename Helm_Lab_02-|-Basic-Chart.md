@@ -7,7 +7,7 @@
 
 **To get going, let's take a brief look at a Helm chart.**
 
-## Charts
+## Introduction of Charts
 
 Helm uses a packaging format called charts. A chart is a collection of files that describe a related set of Kubernetes resources. A single chart might be used to deploy something simple, like a nginx pod, or something complex, like a full web app stack with HTTP servers, databases, caches, and so on.
 
@@ -29,6 +29,8 @@ The ```templates/``` directory is for template files. When Helm evaluates a char
 The ```values.yaml``` file is also important to templates. This file contains the default values for a chart. These values may be overridden by users during ```helm install``` or ```helm upgrade```
 
 The ```Chart.yaml``` file contains a description of the chart. 
+
+## Time to start
 
 ## Initializing a helm chart directory
 
