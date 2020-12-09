@@ -114,7 +114,7 @@ metadata:
     app.kubernetes.io/version: "1.16.0"
 spec:
   rules:
-    - host: "<your_team_name>.training.local"
+    - host: "<your_team_name>.com"
       http:
         paths:
           - path: /
