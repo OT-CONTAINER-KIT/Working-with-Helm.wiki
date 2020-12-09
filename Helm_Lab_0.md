@@ -4,7 +4,7 @@
 
 **Before starting, let's take a quick look**
 
-<p> You can create and manage a Deployment by using the Kubernetes command line interface, ```Kubectl```. **Kubectl** uses the Kubernetes API to interact with the cluster. In this module, you'll learn the most common Kubectl commands needed to create Deployments that run your applications on a Kubernetes cluster. </p>
+<p> You can create and manage a Deployment by using the Kubernetes command line interface, Kubectl. Kubectl uses the Kubernetes API to interact with the cluster. In this module, you'll learn the most common Kubectl commands needed to create Deployments that run your applications on a Kubernetes cluster. </p>
 
 OK, so now that we’ve got the basics out of the way, let’s look at putting this to use. We’re going to first create a first Pod of MySql, then a Deployment, using YAML.
 
@@ -67,7 +67,50 @@ NAME                     READY   STATUS    RESTARTS   AGE
 mysql-68cdc487d5-d2w9l   1/1     Running   0          28s
 ``` 
 
+# Wait !! Dont you think
 
+<p> Pods are nonpermanent resources. If you use a Deployment to run your app, it can create and destroy Pods dynamically. Kubernetes Pods are created and destroyed to match the state of your cluster </p> 
+<p> Each Pod gets its own IP address, however in a Deployment, the set of Pods running in one moment in time could be different from the set of Pods running that application a moment later. </p>
+<p> This leads to a problem: if some set of Pods (call them "backends") provides functionality to other Pods (call them "frontends") inside your cluster, how do the frontends find out and keep track of which IP address to connect to, so that the frontend can use the backend part of the workload? </p>
 
+## Here comes the Savior Services.
 
+In Kubernetes, a **Service** is an abstraction which defines a logical set of Pods and a policy by which to access them.
 
+## Creating the MySql-Service YAML file
+
+* ```Step 1:``` Create file mysql-svc.yaml 
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mysql
+  name: mysql-svc
+spec:
+  ports:
+  - name: mysql
+    port: 3306
+    protocol: TCP
+    targetPort: mysql
+  selector:
+    app: mysql
+  type: ClusterIP
+```
+
+* ```Step 2:``` Now applying the service using YAML file
+
+```bash
+$ kubectl apply -f mysql-svc.yaml
+service/mysql-svc created
+```
+
+* ```Step 3:``` Verify the service is up and running
+
+```bash
+$ kubectl get svc
+
+NAME         TYPE        CLUSTER-IP        EXTERNAL-IP   PORT(S)    AGE
+mysql-svc    ClusterIP   192.168.174.136   <none>        3306/TCP   15s
+```
