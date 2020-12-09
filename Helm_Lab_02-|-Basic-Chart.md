@@ -65,7 +65,6 @@ spec:
         app.kubernetes.io/name: app
         app.kubernetes.io/instance: goweb-app
     spec:
-      serviceAccountName: goweb-app
       containers:
         - name: goweb-app
           image: "opstreedevops/ot-go-webapp-master:1.0-15"
@@ -141,4 +140,5 @@ Verify the deployment by:-
 ```shell
 helm ls --namespace <your_team_namespace>
 kubectl get pods -n <your_team_namespace>
+kubectl get ingress -n <your_team_namespace>
 ```
