@@ -49,12 +49,6 @@ version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6
 <img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
 </p>
 
-## Create NameSpace
-
-```bash
-$ kubectl create namespace <Team Namespace>
-```
-
 ## Set team namespace as default namespace
 ```
 $ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
