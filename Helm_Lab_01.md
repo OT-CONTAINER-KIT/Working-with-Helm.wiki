@@ -87,7 +87,7 @@ $ helm repo add stable https://charts.helm.sh/stable
 $ helm repo update  # Make sure we get the latest list of charts
 ```
 <p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/1.PNG">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/12.PNG">
 </p>
 
 
@@ -98,7 +98,7 @@ $ helm repo list
 $ helm search repo stable
 ```
 <p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/2.PNG">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/13.PNG">
 </p>
 
 ## Create NameSpace
@@ -120,10 +120,10 @@ $ helm install mysql stable/mysql --namespace <Team NameSpace>
 ```bash
 $ helm list --namespace <Team Namespace>
 
-$ helm show values stable/mysql | head
+$ helm show values stable/mysql 
 ```
 <p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/5.PNG">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/14.PNG">
 </p>
 
 ## Upgrading the chart
@@ -138,9 +138,9 @@ $ helm upgrade mysql stable/mysql --namespace <Team NameSpace>
 
 To uninstall a release, use the helm uninstall command:
 ```bash
-$ helm uninstall mysql
+$ helm uninstall mysql --namespace <Team NameSpace>
 
-$ helm list --name <Team NameSpace>   # To check which we installed is removed. 
+$ helm list --namespace <Team NameSpace>   # To check which we installed is removed. 
 ```
 
 
