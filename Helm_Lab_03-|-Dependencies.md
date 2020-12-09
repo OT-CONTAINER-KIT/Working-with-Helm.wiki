@@ -179,7 +179,7 @@ spec:
 Once the deployment is updated, upgrade the deployment
 
 ```shell
-$ helm upgrade myapp gowebapp --namespace <your_team_namespace>
+$ helm upgrade goweb-app gowebapp --namespace <your_team_namespace>
 ```
 
 Verify the deployment by:-
