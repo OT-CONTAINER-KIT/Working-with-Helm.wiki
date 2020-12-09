@@ -76,7 +76,17 @@ version.BuildInfo{Version:"v3.0.0", GitCommit:"e29ce2a54e96cd02ccfce88bee4f58bb6
 <img height="300" img src="https://www.acesdv.org/wp-content/uploads/2018/06/Its-time..png">
 </p>
 
+## Create NameSpace
 
+```bash
+$ kubectl create namespace <Team Namespace>
+```
+
+## Set team namespace as default namespace
+```
+$ kubectl config set-context $(kubectl config current-context) --namespace=<team_name>; 
+i.e kubectl config set-context $(kubectl config current-context) --namespace=ethanhunt 
+```
 
 ## Initialize a Helm Chart Repository
 
@@ -101,24 +111,19 @@ $ helm search repo stable
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/13.PNG">
 </p>
 
-## Create NameSpace
 
-```bash
-$ kubectl create namespace <Team Namespace>
-```
-
-## Install an Example Chart
+## Install MySQL from publically available helm Chart
 
 **We will go with mysql**
 
 **Step 1:**  To install chart, install a chart using command
 ```bash
-$ helm install mysql stable/mysql --namespace <Team NameSpace>
+$ helm install mysql stable/mysql
 ```
 
 **Step 2:** To List charts installed and Show values
 ```bash
-$ helm list --namespace <Team Namespace>
+$ helm list
 
 $ helm show values stable/mysql 
 ```
@@ -131,16 +136,16 @@ $ helm show values stable/mysql
 If you need to make a change with the values, or make another adjustment
 
 ```bash
-$ helm upgrade mysql stable/mysql --namespace <Team NameSpace>
+$ helm upgrade mysql stable/mysql
 ```
 
 ## Uninstall a Release
 
 To uninstall a release, use the helm uninstall command:
 ```bash
-$ helm uninstall mysql --namespace <Team NameSpace>
+$ helm uninstall mysql 
 
-$ helm list --namespace <Team NameSpace>   # To check which we installed is removed. 
+$ helm list  # To check which we installed is removed. 
 ```
 
 
