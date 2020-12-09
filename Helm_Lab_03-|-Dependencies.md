@@ -1,14 +1,17 @@
 ## Helm_Lab_03 | Dependencies
 
-We saw in the previous Lab, as our UI was not accessible or up as it has some dependencies which were not installed. In this lab will be resolving all the dependencies required.
+We saw in the previous Lab, as our UI was not accessible or up as it has a dependency on MySQL which was not installed. In this lab we will be resolving all the dependencies required.
 
 ### Context
 - Deploy an application which is the combination of 1 MS, 1 Database(MySQL) and 1 Caching Engine(Redis)
-- gowebapp will be dependent on MySQL and Redis Helm chart
+- gowebapp will be dependent on MySQL and Redis Helm chart for the installation of these dependencies
 
 ### Creating dependencies in Helm chart
-
-* Update the ```Charts.yaml``` file in ```gowebapp/``` directory
+* Go to your helm chart ```gowebapp```
+```
+$ cd gowebapp
+```
+* Update the ```Charts.yaml``` 
 
 ```yaml
 apiVersion: v2
