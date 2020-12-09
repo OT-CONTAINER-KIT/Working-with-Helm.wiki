@@ -161,7 +161,7 @@ spec:
             protocol: TCP
           env:
           - name: DB_URL
-            value: gowebapp-mysql
+            value: goweb-app-mysql
           - name: DB_PORT
             value: "3306"
           - name: DB_USER
@@ -169,7 +169,7 @@ spec:
           - name: DB_PASSWORD
             value: password
           - name: REDIS_HOST
-            value: "gowebapp-redis-headless"
+            value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
 ```
