@@ -49,7 +49,7 @@ In the app directory replace the manifests file by these files
 
 * deployment.yaml
 
-```bash
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -81,7 +81,7 @@ spec:
 ```
 * service.yaml
 
-```bash
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -103,7 +103,7 @@ spec:
 ```
 * ingress.yaml
 
-```bash
+```yaml
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
