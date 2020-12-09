@@ -36,6 +36,10 @@ $ helm dependency list
 $ helm dependency update
 ```
 
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/9.PNG">
+</p>
+
 ### Update values file
 
 Update the values file inside ```gowebapp/``` folder 
@@ -183,4 +187,6 @@ $ helm ls --namespace <your_team_namespace>
 $ kubectl get pods --namespace <your_team_namespace>
 $ kubectl get ingress --namespace <your_team_namespace>
 ```
-
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/10.PNG">
+</p>
