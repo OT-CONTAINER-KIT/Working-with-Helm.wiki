@@ -48,7 +48,7 @@ $ tree gowebapp # Check the structure of generated helm chart directory
 
 In the app directory replace the manifests file by these files
 
-* deployment.yaml
+* gowebapp/templates/deployment.yaml
 
 ```yaml
 apiVersion: apps/v1
@@ -80,7 +80,7 @@ spec:
               containerPort: 8080
               protocol: TCP
 ```
-* service.yaml
+* gowebapp/templates/service.yaml
 
 ```yaml
 apiVersion: v1
@@ -102,7 +102,7 @@ spec:
     app.kubernetes.io/name: app
     app.kubernetes.io/instance: goweb-app
 ```
-* ingress.yaml
+* gowebapp/templates/ingress.yaml
 
 ```yaml
 apiVersion: networking.k8s.io/v1beta1
@@ -123,12 +123,15 @@ spec:
               serviceName: goweb-app
               servicePort: 8080
 ```
-
+Please ensure that you replace **your_team_name**
 Once the files are replaced, remove the extra files
 
 ```bash
 $ rm -rf gowebapp/templates/tests
 $ rm -rf gowebapp/templates/serviceaccount.yaml
+$ rm -rf gowebapp/templates/NOTES.txt
+$ rm -rf gowebapp/templates/_helpers.tpl
+$ rm -rf gowebapp/templates/hpa.yaml
 ```
 
 ## Deploying the created helm chart
