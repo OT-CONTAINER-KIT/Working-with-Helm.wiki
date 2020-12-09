@@ -114,3 +114,7 @@ $ kubectl get svc
 NAME         TYPE        CLUSTER-IP        EXTERNAL-IP   PORT(S)    AGE
 mysql-svc    ClusterIP   192.168.174.136   <none>        3306/TCP   15s
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/15.PNG">
+</p>
+
