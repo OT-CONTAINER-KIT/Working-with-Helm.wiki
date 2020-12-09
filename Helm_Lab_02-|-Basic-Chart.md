@@ -139,7 +139,7 @@ $ rm -rf gowebapp/templates/hpa.yaml
 We can deploy the locally created helm chart by:-
 
 ```bash
-$ helm install goweb-app gowebapp -namespace <your_team_namespace>
+$ helm install goweb-app gowebapp --namespace <your_team_namespace>
 ```
 
 Verify the deployment by:-
