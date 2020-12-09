@@ -20,7 +20,7 @@ appVersion: 1.16.0
 dependencies:
 - name: mysql
   version: "1.6.9"
-  repository: "  "
+  repository: "https://charts.helm.sh/stable"
 - name: redis
   version: "10.5.7"
   repository: "https://charts.helm.sh/stable"
