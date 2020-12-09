@@ -67,9 +67,9 @@ NAME                     READY   STATUS    RESTARTS   AGE
 mysql-68cdc487d5-d2w9l   1/1     Running   0          28s
 ``` 
 
-# Wait !! Dont you think
+# Wait !! Don't you think
 
-<p> Pods are nonpermanent resources. If you use a Deployment to run your app, it can create and destroy Pods dynamically. Kubernetes Pods are created and destroyed to match the state of your cluster </p> 
+<p> Pods are nonpermanent resources? If you use a Deployment to run your app, it can create and destroy Pods dynamically. Kubernetes Pods are created and destroyed to match the state of your cluster </p> 
 <p> Each Pod gets its own IP address, however in a Deployment, the set of Pods running in one moment in time could be different from the set of Pods running that application a moment later. </p>
 <p> This leads to a problem: if some set of Pods (call them "backends") provides functionality to other Pods (call them "frontends") inside your cluster, how do the frontends find out and keep track of which IP address to connect to, so that the frontend can use the backend part of the workload? </p>
 
