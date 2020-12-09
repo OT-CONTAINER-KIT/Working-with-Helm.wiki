@@ -132,7 +132,7 @@ $ rm -rf gowebapp/templates/serviceaccount.yaml
 We can deploy the locally created helm chart by:-
 
 ```bash
-$ helm install myapp gowebapp -namespace <Team NameSpace>
+$ helm install myapp gowebapp -namespace <your_team_namespace>
 ```
 
 Verify the deployment by:-
