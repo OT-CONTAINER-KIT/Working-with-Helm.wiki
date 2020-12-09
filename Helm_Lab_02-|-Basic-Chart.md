@@ -160,4 +160,4 @@ To check on web enter the details in ```/etc/hosts file``` depicting hostname an
 91.211.152.138 ethanhunt.com
 ```
 
-**But you might not see the Web UI here as it is depending on database which is not letting UI to come Up. This issue will resolved in comin Lab.**
+**But you might not see the Web UI here as it is depending on database which is not letting UI to come Up. This issue will resolved in coming Lab.**
