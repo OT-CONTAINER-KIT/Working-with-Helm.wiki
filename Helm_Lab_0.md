@@ -32,14 +32,47 @@ GitCommit:"d360454c9bcd1634cf4cc52d1867af5491dc9c5f", GitTreeState:"clean",
 BuildDate:"2020-11-11T13:17:17Z", GoVersion:"go1.15.2", Compiler:"gc", Platform:"linux/amd64"}
 ```
 
+
 ## Deploying app on Kubernetes
 
 **Before starting, let's take a quick look**
 
-<p> You can create and manage a Deployment by using the Kubernetes command line interface, Kubectl. Kubectl uses the Kubernetes API to interact with the cluster. In this module, you'll learn the most common Kubectl commands needed to create Deployments that run your applications on a Kubernetes cluster. </p>
+<p> You can create and manage a Deployment by using the Kubernetes command-line interface, Kubectl. Kubectl uses the Kubernetes API to interact with the cluster. In this module, you'll learn the most common Kubectl commands needed to create Deployments that run your applications on a Kubernetes cluster. </p>
 
-OK, so now that we’ve got the basics out of the way, let’s look at putting this to use. We’re going to first create a first Pod of MySql, then a Deployment, using YAML.
+OK, so now that we’ve got the basics out of the way, let’s look at putting this to use. We’re going to first create the first Pod of MySql, then a Deployment, using YAML.
+## Create Kube Config file
+Create kubernetes config file in your home directory ~/.kube/config
+```yaml
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJWekNCL3FBREFnRUNBZ0VBTUFvR0NDcUdTTTQ5QkFNQ01DTXhJVEFmQmdOVkJBTU1HR3N6Y3kxelpYSjIKWlhJdFkyRkFNVFl3TnpReE1UUTRNVEFlRncweU1ERXlNRGd3TnpFeE1qRmFGdzB6TURFeU1EWXdOekV4TWpGYQpNQ014SVRBZkJnTlZCQU1NR0dzemN5MXpaWEoyWlhJdFkyRkFNVFl3TnpReE1UUTRNVEJaTUJNR0J5cUdTTTQ5CkFnRUdDQ3FHU000OUF3RUhBMElBQkhaS0xwWEVuWVJMeTRSa1FJYmptaHNiNGdwcjJ5ZmlLVVU5QXQwRDVnNS8KY0lxLzJ5THliYnVqVXNrSzhGWEQrZStiK0xIUGNKRWlhSzBDTjZSVE1yZWpJekFoTUE0R0ExVWREd0VCL3dRRQpBd0lDcERBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSVFDTFR2UjVYMzVlCmVweW1KeEd5WTI3UHllb244ZHNZUjRBWEVSb0N5T1FCMlFJZ1dESlZzYnJwWGkzNUY2endpNFRKb1hRUitiaFMKN3AxZy9MbVdRWnM0TjlrPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+    server: https://91.211.152.138:6443
+  name: helm-poc
+contexts:
+- context:
+    cluster: helm-poc
+    namespace: sandy
+    user: helm-poc
+  name: helm-poc
+current-context: helm-poc
+kind: Config
+preferences: {}
+users:
+- name: helm-poc
+  user:
+    password: 0864eeafb41906e5797fc1aad1ff60e2
+    username: admin
+```
+Validate if connectivity with kubernetes cluster is in place or not
+```bash
+$kubectl cluster-info
+Kubernetes master is running at https://91.211.152.138:6443
+CoreDNS is running at https://91.211.152.138:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+Metrics-server is running at https://91.211.152.138:6443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy
 
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+```
 ## Create NameSpace
 
 ```bash
