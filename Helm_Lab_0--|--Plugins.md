@@ -219,7 +219,7 @@ This is a Helm plugin giving your a preview of what a ```helm upgrade``` would c
 
 **Install**
 
-Pick a release tarball from the releases page.
+Pick a release tarball from the [releases page](https://github.com/databus23/helm-diff/releases).
 
 Unpack the tarball in your helm plugins directory ($(helm home)/plugins).
 
@@ -319,4 +319,39 @@ helm diff rollback goweb-app 1
 ```
 
 Shows the difference between previous release values which will get updated if you rollback to previous version.
+
+**upgrade:**
+
+This to be used need helm requires at least helm version 3.1.0-rc.1
+
+```bash
+$ helm diff upgrade -h
+Show a diff explaining what a helm upgrade would change.
+
+This fetches the currently deployed version of a release
+and compares it to a chart plus values.
+This can be used visualize what changes a helm upgrade will
+perform.
+
+Usage:
+  diff upgrade [flags] [RELEASE] [CHART]
+
+Examples:
+  helm diff upgrade my-release stable/postgresql --values values.yaml
+
+Flags:
+  -h, --help                   help for upgrade
+      --detailed-exitcode      return a non-zero exit code when there are changes
+      --post-renderer string   the path to an executable to be used for post rendering. If it exists in $PATH, the binary will be used, otherwise it will try to look for the executable at the given path
+      --reset-values           reset the values to the ones built into the chart and merge in any new values
+      --reuse-values           reuse the last release's values and merge in any new values
+      --set stringArray        set values on the command line (can specify multiple or separate values with commas: key1=val1,key2=val2)
+      --suppress stringArray   allows suppression of the values listed in the diff output
+  -q, --suppress-secrets       suppress secrets in the output
+  -f, --values valueFiles      specify values in a YAML file (can specify multiple) (default [])
+      --version string         specify the exact chart version to use. If this is not specified, the latest version is used
+
+Global Flags:
+      --no-color   remove colors from the output
+```
 
