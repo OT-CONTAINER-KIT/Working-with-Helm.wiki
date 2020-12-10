@@ -16,8 +16,7 @@ Helm plugins have the following features:
 
 ## Installing a Plugin
 ```bash
-$ helm plugin
- install <path|url>
+$ helm plugin install <path|url>
 ```
 **OR**
 
@@ -119,29 +118,13 @@ $ HELM_S3_MODE=3 helm s3 version --mode
 helm-s3 plugin version: 0.10.0
 Helm version mode: v3
 ```
+## Prerequisites
 
-## Usage
+* AWS CLI [guide](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux.html#cliv2-linux-install)
 
-For now let's omit the process of uploading repository index and charts to s3 and assume you already have your repository mysql.yaml file on s3 under path s3://bucket-name/charts/mysql.yaml 
+* S3 Bucket
 
-Add your repository:
-
-```bash
-$ helm repo add coolcharts s3://bucket-name/charts
-```
-To list charts under your repo
-
-```bash
-$ helm search repo coolcharts
-```
-To install the chart:
-
-```bash
-helm pull coolcharts/mysql
-```
-----
-
-## Init
+## Initialize 
 
 To create a new repository, use init:
 
@@ -153,14 +136,33 @@ This command generates an empty index.yaml and uploads it to the S3 bucket under
 
 To work with this repo by it's name, first you need to add it using native helm command:
 ```bash
-$ helm repo add <team_name> s3://bucket-name/charts
+$ helm repo add <team_repo_name> s3://bucket-name/charts
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/19.PNG">
+</p>
+List repo added:-
+```bash
+$ helm repo list
+
+NAME            URL
+ethanhunt       s3://helmbucket69/charts/
+```
+Check any chart is present in the repo intialized:-
+```bash
+$ helm search repo <team_repo_name>
+No results found
+```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/20.PNG">
+</p>
+
 ## Push
 
-Now you can push your chart to this repo:
+Now you can push your own chart to this repo:
 
 ```bash
-$ helm s3 push ./mysql.yaml <team_name>
+$ helm s3 push mysql-1.6.9.tgz <team_repo_name>
 ```
 
 On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
@@ -168,19 +170,29 @@ On push, both remote and local repo indexes are automatically updated (that mean
 Your pushed chart is available:
 
 ```bash
-$ helm search repo <team_name>
+$ helm search repo <team_repo_name>
+
+NAME            CHART VERSION   APP VERSION     DESCRIPTION
+ethanhunt/mysql 1.6.9           5.7.30          DEPRECATED - Fast, reliable, scalable, and easy...
 ```
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/21.PNG">
+</p>
+
+<p align="center">
+<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/22.PNG">
+</p>
 However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
 
 ```bash
-helm s3 push --force ./mysql.yaml <taem_name>
+helm s3 push --force mysql-1.6.9.tgz <taem_repo_name>
 ```
 ## Delete
 
 To delete specific chart version from the repository:
 
 ```bash
-$ helm s3 delete mysql.yaml <team_name>
+$ helm s3 delete mysql-1.6.9.tgz <team_repo_name>
 ```
 As always, both remote and local repo indexes updated automatically.
 
