@@ -37,3 +37,164 @@ The installation itself is simple as:
 helm plugin install https://github.com/hypnoglow/helm-s3.git <--version 0.10.0> # If required version flag can be used
 ```
 To use the plugin, you do not need any special dependencies. Or the installer can download versioned release with prebuilt binary from [github releases.](https://github.com/hypnoglow/helm-s3/releases)
+
+## Note on AWS authentication
+
+Because this plugin assumes private access to S3, you need to provide valid AWS credentials. You can do this in the same manner as for AWS CLI tool.
+
+So, if you want to use the plugin and you are already using AWS CLI - you are good to go, no additional configuration required.
+
+To minimize security issues, remember to configure your IAM user policies properly. As an example, a setup can provide only read access for users, and write access for a CI that builds and pushes charts to your repository.
+
+**Example Read Only IAM policy**
+
+```bash
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket",
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::bucket-name",
+                "arn:aws:s3:::bucket-name/*"
+            ]
+        }
+    ]
+}
+```
+
+**Example Read and Write IAM policy**
+
+```bash
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "files",
+            "Effect": "Allow",
+            "Action": [
+                "s3:PutObjectAcl",
+                "s3:PutObject",
+                "s3:GetObjectAcl",
+                "s3:GetObject",
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::bucket-name/repository-name/*",
+                "arn:aws:s3:::bucket-name/repository-name"
+            ]
+        },
+        {
+            "Sid": "bucket",
+            "Effect": "Allow",
+            "Action": "s3:ListBucket",
+            "Resource": "arn:aws:s3:::bucket-name"
+        }
+    ]
+}
+```
+
+## Helm version mode
+
+The plugin is able to detect if you are using Helm v2 or v3 automatically. If, for some reason, the plugin does not detect Helm version properly, you can set HELM_S3_MODE environment variable to value 2 or 3 to force the mode.
+
+Example:
+
+```bash
+# We have Helm version 3:
+$ helm version --short
+v3.0.0+ge29ce2a
+
+# For some reason, the plugin detects Helm version badly:
+$ helm s3 version --mode
+helm-s3 plugin version: 0.10.0
+Helm version mode: v3
+
+# Force the plugin to operate in v3 mode:
+$ HELM_S3_MODE=3 helm s3 version --mode
+helm-s3 plugin version: 0.10.0
+Helm version mode: v3
+```
+
+## Usage
+
+For now let's omit the process of uploading repository index and charts to s3 and assume you already have your repository mysql.yaml file on s3 under path s3://bucket-name/charts/mysql.yaml 
+
+Add your repository:
+
+```bash
+$ helm repo add coolcharts s3://bucket-name/charts
+```
+To list charts under your repo
+
+```bash
+$ helm search repo coolcharts
+```
+To install the chart:
+
+```bash
+helm pull coolcharts/mysql
+```
+----
+
+## Init
+
+To create a new repository, use init:
+
+```bash
+$ helm s3 init s3://bucket-name/charts
+```
+
+This command generates an empty index.yaml and uploads it to the S3 bucket under /charts .
+
+To work with this repo by it's name, first you need to add it using native helm command:
+```bash
+$ helm repo add <team_name> s3://bucket-name/charts
+```
+## Push
+
+Now you can push your chart to this repo:
+
+```bash
+$ helm s3 push ./mysql.yaml <team_name>
+```
+
+On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
+
+Your pushed chart is available:
+
+```bash
+$ helm search repo <team_name>
+```
+However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
+
+```bash
+helm s3 push --force ./mysql.yaml <taem_name>
+```
+## Delete
+
+To delete specific chart version from the repository:
+
+```bash
+$ helm s3 delete mysql.yaml <team_name>
+```
+As always, both remote and local repo indexes updated automatically.
+
+The chart is deleted from the repo:
+
+```bash
+$ helm search repo <team_name>/mysql.yaml
+No results found
+```
+
+## Uninstall
+
+```bash
+$ helm plugin remove s3
+```
+
+
