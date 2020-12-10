@@ -141,7 +141,9 @@ $ helm repo add <team_repo_name> s3://bucket-name/charts
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/19.PNG">
 </p>
+
 List repo added:-
+
 ```bash
 $ helm repo list
 
@@ -149,6 +151,7 @@ NAME            URL
 ethanhunt       s3://helmbucket69/charts/
 ```
 Check any chart is present in the repo intialized:-
+
 ```bash
 $ helm search repo <team_repo_name>
 No results found
@@ -199,7 +202,7 @@ As always, both remote and local repo indexes updated automatically.
 The chart is deleted from the repo:
 
 ```bash
-$ helm search repo <team_name>/mysql.yaml
+$ helm search repo <team_repo_name>
 No results found
 ```
 
