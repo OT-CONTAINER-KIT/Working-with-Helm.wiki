@@ -28,6 +28,30 @@ If you have a plugin tar distribution, simply untar the plugin into the $HELM_PL
 
 The Helm plugin that provides s3 protocol support. This allows you to have private Helm chart repositories hosted on Amazon S3
 
+## Prerequisites
+
+* AWS CLI 
+
+```bash
+$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+$ unzip awscliv2.zip
+$ sudo ./aws/install -i /usr/local/aws-cli -b /usr/local/bin
+$ aws --version
+```
+After this here we providing you all with a bucket named ```helmbucket69.``` So that the work can go hassle free with out involving in creating bucket.
+
+We need to configure AWS CLi to communicate with AWS account to perform our lab and play with ```helm-s3``` plugin
+
+```bash
+$ aws configure
+AWS Access Key ID: AKIAZY6K2MY5OB2BLMLB
+AWS Secret Access Key: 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
+Default region name: ap-south-1
+Default output format: json
+```
+
+# It's Time
+
 ### Install
 
 The installation itself is simple as:
@@ -37,65 +61,6 @@ helm plugin install https://github.com/hypnoglow/helm-s3.git <--version 0.10.0> 
 ```
 To use the plugin, you do not need any special dependencies. Or the installer can download versioned release with prebuilt binary from [github releases.](https://github.com/hypnoglow/helm-s3/releases)
 
-## Note on AWS authentication
-
-Because this plugin assumes private access to S3, you need to provide valid AWS credentials. You can do this in the same manner as for AWS CLI tool.
-
-So, if you want to use the plugin and you are already using AWS CLI - you are good to go, no additional configuration required.
-
-To minimize security issues, remember to configure your IAM user policies properly. As an example, a setup can provide only read access for users, and write access for a CI that builds and pushes charts to your repository.
-
-**Example Read Only IAM policy**
-
-```bash
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "s3:ListBucket",
-                "s3:GetObject"
-            ],
-            "Resource": [
-                "arn:aws:s3:::bucket-name",
-                "arn:aws:s3:::bucket-name/*"
-            ]
-        }
-    ]
-}
-```
-
-**Example Read and Write IAM policy**
-
-```bash
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "files",
-            "Effect": "Allow",
-            "Action": [
-                "s3:PutObjectAcl",
-                "s3:PutObject",
-                "s3:GetObjectAcl",
-                "s3:GetObject",
-                "s3:DeleteObject"
-            ],
-            "Resource": [
-                "arn:aws:s3:::bucket-name/repository-name/*",
-                "arn:aws:s3:::bucket-name/repository-name"
-            ]
-        },
-        {
-            "Sid": "bucket",
-            "Effect": "Allow",
-            "Action": "s3:ListBucket",
-            "Resource": "arn:aws:s3:::bucket-name"
-        }
-    ]
-}
-```
 
 ## Helm version mode
 
@@ -118,25 +83,20 @@ $ HELM_S3_MODE=3 helm s3 version --mode
 helm-s3 plugin version: 0.10.0
 Helm version mode: v3
 ```
-## Prerequisites
-
-* AWS CLI [guide](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-linux.html#cliv2-linux-install)
-
-* S3 Bucket
 
 ## Initialize 
 
 To create a new repository, use init:
 
 ```bash
-$ helm s3 init s3://bucket-name/charts
+$ helm s3 init s3://helmbucket69/charts
 ```
 
 This command generates an empty index.yaml and uploads it to the S3 bucket under /charts .
 
 To work with this repo by it's name, first you need to add it using native helm command:
 ```bash
-$ helm repo add <team_repo_name> s3://bucket-name/charts
+$ helm repo add <team_repo_name> s3://helmbucket69/charts
 ```
 <p align="center">
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/19.PNG">
@@ -156,9 +116,7 @@ Check any chart is present in the repo intialized:-
 $ helm search repo <team_repo_name>
 No results found
 ```
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/20.PNG">
-</p>
+
 
 ## Push
 
@@ -182,9 +140,6 @@ ethanhunt/mysql 1.6.9           5.7.30          DEPRECATED - Fast, reliable, sca
 <img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/21.PNG">
 </p>
 
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/22.PNG">
-</p>
 However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
 
 ```bash
