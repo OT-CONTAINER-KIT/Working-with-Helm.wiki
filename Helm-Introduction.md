@@ -25,9 +25,7 @@
 
 * We will let a fun service decide your teamname: http://creativityforyou.com/combomaker.html
 
-* Select a leader of your group, they will need a public Github account and generate a token
-
-* The leader should provide a token to the administrator, via virtual chat, slack, or email
+* Provide name of your team to the instructor so that he can map members of the team to the team. 
 
 # Architecture
 
