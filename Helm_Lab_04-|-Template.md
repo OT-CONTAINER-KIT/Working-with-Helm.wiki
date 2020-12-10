@@ -1,14 +1,16 @@
-# Working-with-Helm
-# Helm Lab 04
+#  Working-with-Helm
+## Helm Lab 04
 ## Purpose
 <p> The Purpose of this lab is to give the understanding of templating in helm </p>
+
 ### Preliminary
 * Please work in a group
 * We will let a fun service decide your team name: http://creativityforyou.com/combomaker.html
 * Select a leader of your group, they will need a public Github account and generate a token
 * The leader should provide a token to the administrator, via virtual chat, slack, or email
 ### Guide
-* This is the sample values.yaml file from where we will be passing the data to the helm template 
+* This is the sample values.yaml file from where we will be passing the data to the helm template
+
 ```yaml
 containers:
   name: goweb-app
