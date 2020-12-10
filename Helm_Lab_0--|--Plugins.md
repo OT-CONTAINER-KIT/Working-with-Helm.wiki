@@ -213,3 +213,110 @@ $ helm plugin remove s3
 ```
 
 
+## helm-diff
+
+This is a Helm plugin giving your a preview of what a ```helm upgrade``` would change. It basically generates a diff between the latest deployed version of a release and a ```helm upgrade --debug --dry-run.``` This can also be used to compare two revisions/versions of your helm release.
+
+**Install**
+
+Pick a release tarball from the releases page.
+
+Unpack the tarball in your helm plugins directory ($(helm home)/plugins).
+
+To check helm plugins directory:
+
+```bash
+$ helm env
+
+HELM_BIN="helm"
+HELM_DEBUG="false"
+HELM_PLUGINS="/root/.local/share/helm/plugins"
+HELM_REGISTRY_CONFIG="/root/.config/helm/registry.json"
+HELM_REPOSITORY_CACHE="/root/.cache/helm/repository"
+HELM_REPOSITORY_CONFIG="/root/.config/helm/repositories.yaml"
+HELM_NAMESPACE="helmforce"
+HELM_KUBECONTEXT=""
+```
+**Install**
+
+```bash
+$ curl -L https://github.com/databus23/helm-diff/releases/download/v3.1.3/helm-diff-linux.tgz | tar -C /root/.local/share/helm/plugins -xzv
+```
+
+To check plugin setup:
+```bash
+$ helm plugin list
+
+NAME    VERSION DESCRIPTION
+diff    3.1.3   Preview helm upgrade changes as a diff
+s3      0.10.0  The plugin allows to use s3 protocol to upload, fetch charts and to work with repositori...
+```
+
+## Usage
+
+**revision:**
+
+```bash
+$ helm diff revision -h
+
+This command compares the manifests details of a named release.
+
+It can be used to compare the manifests of 
+ 
+ - lastest REVISION with specified REVISION
+	$ helm diff revision [flags] RELEASE REVISION1
+   Example: 
+	$ helm diff revision my-release 2
+
+ - REVISION1 with REVISION2
+	$ helm diff revision [flags] RELEASE REVISION1 REVISION2
+   Example: 
+	$ helm diff revision my-release 2 3
+
+Usage:
+  diff revision [flags] RELEASE REVISION1 [REVISION2]
+
+Flags:
+  -h, --help                   help for revision
+      --suppress stringArray   allows suppression of the values listed in the diff output
+  -q, --suppress-secrets       suppress secrets in the output
+
+Global Flags:
+      --no-color   remove colors from the output
+```
+Used:-
+
+```bash
+$ helm diff revision goweb-app 2 1
+```
+
+**rollback:**
+```bash
+$ helm diff rollback -h
+
+This command compares the laset manifests details of a named release 
+with specific revision values to rollback.
+
+It forecasts/visualizes changes, that a helm rollback could perform.
+
+Usage:
+  diff rollback [flags] [RELEASE] [REVISION]
+
+Examples:
+  helm diff rollback my-release 2
+
+Flags:
+  -h, --help                   help for rollback
+      --suppress stringArray   allows suppression of the values listed in the diff output
+  -q, --suppress-secrets       suppress secrets in the output
+
+Global Flags:
+      --no-color   remove colors from the output
+```
+Used:-
+```bash
+helm diff rollback goweb-app 1
+```
+
+Shows the difference between previous release values which will get updated if you rollback to previous version.
+
