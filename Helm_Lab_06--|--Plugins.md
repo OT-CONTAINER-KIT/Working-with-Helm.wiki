@@ -162,7 +162,7 @@ $ ls -lrt | grep goweb
 To install the shared chart
 
 ```bash
-$ helm install goweb-app ethanhunt/gowebapp
+$ helm install goweb-app <team_repo_name>/gowebapp
 NAME: goweb-app
 LAST DEPLOYED: Fri Dec 11 03:26:08 2020
 NAMESPACE: helmforce
