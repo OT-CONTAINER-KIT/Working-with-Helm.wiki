@@ -73,11 +73,11 @@ containers:
   tag: "1.0-15"
   livenessProbe:
     http:
-      healthCheck: /
+      healthCheck: /health
       port: 8080
   readinessProbe:
     http:
-      healthCheck: /
+      healthCheck: /health
       port: 8080
 ```
 Update gowebapp/templates/deployment.yaml with below content
