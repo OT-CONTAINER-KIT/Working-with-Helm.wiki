@@ -285,6 +285,8 @@ spec:
             value: "6379"
 ```
 * You can use helm template . to check the your template is working fine
+
+# Bonus
 ## 04
 * In this example we will be passing multiple ports in the container using loop
 ```yaml
