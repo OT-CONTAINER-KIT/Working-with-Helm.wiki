@@ -150,6 +150,10 @@ spec:
         - name: {{ .Values.containers.name }}
           image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
           imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
@@ -160,10 +164,6 @@ spec:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
             initialDelaySeconds: 5
             periodSeconds: 5
-          ports:
-          - name: http
-            containerPort: 8080
-            protocol: TCP
           env:
           - name: DB_URL
             value: goweb-app-mysql
@@ -256,6 +256,10 @@ spec:
         - name: {{ .Values.containers.name }}
           image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
           imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
@@ -266,10 +270,6 @@ spec:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
             initialDelaySeconds: 5
             periodSeconds: 5
-          ports:
-          - name: http
-            containerPort: 8080
-            protocol: TCP
           env:
           - name: DB_URL
             value: goweb-app-mysql
