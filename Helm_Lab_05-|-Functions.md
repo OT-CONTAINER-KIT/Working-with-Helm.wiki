@@ -152,6 +152,7 @@ spec:
             value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
+          livenessProbe:
 {{- if .Values.containers.livenessProbe }}
       {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 12 }}
