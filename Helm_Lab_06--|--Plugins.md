@@ -232,6 +232,7 @@ HELM_KUBECONTEXT=""
 ```
 **Install**
 
+Here, getting tar package of plugin and unpacking it in plugins directory, which we can get using above command ```helm env```
 ```bash
 $ curl -L https://github.com/databus23/helm-diff/releases/download/v3.1.3/helm-diff-linux.tgz | tar -C /root/.local/share/helm/plugins -xzv
 ```
