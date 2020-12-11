@@ -50,7 +50,7 @@ AWS Secret Access Key: XXXXXXXXXXXXXX
 Default region name: ap-south-1
 Default output format: json
 ```
-
+**Note: Ask your instructor to provide AWS access key**
 # It's Time
 
 ### Install
@@ -117,16 +117,17 @@ Check any chart is present in the repo intialized:-
 $ helm search repo <team_repo_name>
 No results found
 ```
-
-
-## Push
-
-Now you can push your own chart to this repo:
-
+## Package
+Crete package of your help Chart
 ```bash
-$ helm s3 push mysql-1.6.9.tgz <team_repo_name>
+$helm package gowebapp
+Successfully packaged chart and saved it to: /tmp/gowebapp-0.1.0.tgz
 ```
-
+## Push
+Now you can push your own chart to this repo:
+```bash
+$ helm s3 push /tmp/gowebapp-0.1.0.tgz <team_repo_name>
+```
 On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
 
 Your pushed chart is available:
@@ -134,17 +135,15 @@ Your pushed chart is available:
 ```bash
 $ helm search repo <team_repo_name>
 
-NAME            CHART VERSION   APP VERSION     DESCRIPTION
-ethanhunt/mysql 1.6.9           5.7.30          DEPRECATED - Fast, reliable, scalable, and easy...
+NAME          	CHART VERSION	APP VERSION	DESCRIPTION                                       
+sandy/gowebapp	0.1.0        	1.16.0     	A Helm chart for GoWebApp                         
+sandy/mysql   	1.6.9        	5.7.30     	DEPRECATED - Fast, reliable, scalable, and easy...
 ```
-<p align="center">
-<img src="https://github.com/OT-CONTAINER-KIT/Working-with-Helm/blob/dee/Images/21.PNG">
-</p>
 
 However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
 
 ```bash
-helm s3 push --force mysql-1.6.9.tgz <taem_repo_name>
+helm s3 push --force /tmp/gowebapp-0.1.0.tgz <team_repo_name>
 ```
 
 ## Pull
@@ -152,22 +151,27 @@ helm s3 push --force mysql-1.6.9.tgz <taem_repo_name>
 To pull the chart in local system to run:
 
 ```bash
-$ helm pull <team_repo_name>/mysql
+$ helm pull <team_repo_name>/gowebapp
 
-Used: $ helm pull ethanhunt/mysql
 
-$ ls
-app  aws  deepak  gitlab-runner  mysql-1.6.9.tgz
+$ ls -lrt | grep goweb
+drwxr-xr-x  7 sandeeprawat  wheel       224 Dec  9 22:51 gowebapp2
+drwxr-xr-x  8 sandeeprawat  wheel       256 Dec 11 07:14 gowebapp
+-rw-r--r--  1 sandeeprawat  staff      1289 Dec 11 08:31 gowebapp-0.1.0.tgz
 ```
 
-## Run
+## Install
 
-To run downloaded chart
+To install the shared chart
 
 ```bash
-$ tar -xvzf mysql-1.6.9.tgz # Untar file will be unpacked as mysql
- 
-$ helm install mysql mysql
+$ helm install sandy sandy/gowebapp
+NAME: sandy
+LAST DEPLOYED: Fri Dec 11 08:33:38 2020
+NAMESPACE: sandy
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
 
 $ helm ls
 
@@ -196,7 +200,7 @@ No results found
 $ helm plugin remove s3
 ```
 
-
+# Bonus
 ## helm-diff
 
 This is a Helm plugin giving your a preview of what a ```helm upgrade``` would change. It basically generates a diff between the latest deployed version of a release and a ```helm upgrade --debug --dry-run.``` This can also be used to compare two revisions/versions of your helm release.
