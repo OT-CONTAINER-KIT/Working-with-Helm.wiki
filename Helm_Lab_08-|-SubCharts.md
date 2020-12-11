@@ -25,3 +25,126 @@ While chart developers have a choice between include and template, one advantage
 ```
 
 
+## 01
+
+Using template function in helm
+
+- Update the gowebapp/templates/deployment.yaml
+
+```yaml
+{{- define "gowebappchart.labels" }}
+app.kubernetes.io/name: app
+app.kubernetes.io/instance: goweb-app
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goweb-app
+  labels:
+{{- template "gowebappchart.labels" }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+      app.kubernetes.io/instance: goweb-app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app
+        app.kubernetes.io/instance: goweb-app
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+{{- range $key, $value := .Values.containers.envVar }}
+          - name: {{ $key }}
+            value: {{ $value | quote }}
+{{- end }}
+{{- if .Values.containers.livenessProbe }}
+          livenessProbe:
+      {{- with .Values.containers.livenessProbe }}
+        {{- toYaml . | nindent 12 }}
+      {{- end }}
+{{- end }}
+{{- if .Values.containers.readinessProbe }}
+          readinessProbe:
+      {{- with .Values.containers.readinessProbe }}
+        {{- toYaml . | nindent 12 }}
+      {{- end }}
+{{- end }}
+```
+
+So you can validate the output by:-
+
+```shell
+helm template gowebapp ./gowebapp
+```
+
+## 02
+
+Using include function in helm
+
+- Update the gowebapp/templates/deployment.yaml
+
+```yaml
+{{- define "gowebappchart.labels" }}
+app.kubernetes.io/name: app
+app.kubernetes.io/instance: goweb-app
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goweb-app
+  labels:
+{{- include "gowebappchart.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+      app.kubernetes.io/instance: goweb-app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: app
+        app.kubernetes.io/instance: goweb-app
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+{{- range $key, $value := .Values.containers.envVar }}
+          - name: {{ $key }}
+            value: {{ $value | quote }}
+{{- end }}
+{{- if .Values.containers.livenessProbe }}
+          livenessProbe:
+      {{- with .Values.containers.livenessProbe }}
+        {{- toYaml . | nindent 12 }}
+      {{- end }}
+{{- end }}
+{{- if .Values.containers.readinessProbe }}
+          readinessProbe:
+      {{- with .Values.containers.readinessProbe }}
+        {{- toYaml . | nindent 12 }}
+      {{- end }}
+{{- end }}
+```
+
+So you can validate the output by:-
+
+```shell
+helm template gowebapp ./gowebapp
+```
