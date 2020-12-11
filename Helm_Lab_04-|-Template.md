@@ -37,14 +37,32 @@ spec:
       app.kubernetes.io/name: app
       app.kubernetes.io/instance: goweb-app
   template:
-    metadata: 
+    metadata:
       labels:
         app.kubernetes.io/name: app
         app.kubernetes.io/instance: goweb-app
-    spec: 
-      containers: 
-      - name: {{ .Values.containers.name }}
-        image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+          - name: DB_URL
+            value: goweb-app-mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: password
+          - name: REDIS_HOST
+            value: "goweb-app-redis-headless"
+          - name: REDIS_PORT
+            value: "6379"
 ```
 Validate the manifest content by running helm template command
 ```bash
