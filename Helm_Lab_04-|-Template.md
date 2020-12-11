@@ -154,16 +154,6 @@ spec:
           - name: http
             containerPort: 8080
             protocol: TCP
-          livenessProbe:
-            tcpSocket:
-              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
-            periodSeconds: 5
-          readinessProbe:
-            tcpSocket:
-              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
-            periodSeconds: 5
           env:
           - name: DB_URL
             value: goweb-app-mysql
@@ -177,6 +167,16 @@ spec:
             value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
 ```
 Validate the manifest content by running helm template command
 ```bash
@@ -260,16 +260,6 @@ spec:
           - name: http
             containerPort: 8080
             protocol: TCP
-          livenessProbe:
-            tcpSocket:
-              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
-            periodSeconds: 5
-          readinessProbe:
-            tcpSocket:
-              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
-            initialDelaySeconds: 5
-            periodSeconds: 5
           env:
           - name: DB_URL
             value: goweb-app-mysql
@@ -283,5 +273,16 @@ spec:
             value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
 ```
 * You can use helm template . to check the your template is working fine
