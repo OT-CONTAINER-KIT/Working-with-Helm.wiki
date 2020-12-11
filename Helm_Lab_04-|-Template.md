@@ -253,14 +253,12 @@ labels:
 matchLabels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
+
 containers:
   name: goweb-app
   image: opstreedevops/ot-go-webapp-master
   tag: "1.0-15"
-  ports:
-  - name: http
-    containerPort: 80
-    protocol: "TCP"
+
   env:
   - name: DB_URL
     value: goweb-app-mysql
@@ -274,13 +272,12 @@ containers:
     value: "goweb-app-redis-headless"
   - name: REDIS_PORT
     value: "6379"
+
   livenessProbe:
-    http:
-      healthCheck: /
+    tcpSocket:
       port: 8080
   readinessProbe:
-    http:
-      healthCheck: /
+    tcpSocket:
       port: 8080
 ```
 *  This is our template file which will fetch the data from values.yaml we use loop to get the data from environments
@@ -293,39 +290,41 @@ metadata:
   labels:
     {{- toYaml .Values.labels | nindent 4 }}
   {{- end }}
-  namespace: default
 spec:
   replicas: 1
   selector:
     matchLabels:
       {{- toYaml .Values.matchLabels | nindent 6 }}
   template:
-    metadata: 
+    metadata:
       {{- if .Values.matchLabels }}
       labels:
         {{- toYaml .Values.matchLabels| nindent 8 }}
       {{- end }}
-  spec: 
-    containers: 
-    - name: {{ .Values.containers.name }}
-      image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
-      ports:
-      - name: {{ .Values.containers.ports.name }}
-        containerPort: {{ int .Values.containers.ports.containerPort }}
-        protocol: {{ .Values.containers.ports.protocol}}
-      env:
-      {{- range $env := .Values.containers.env }}
-      - name: {{ $env.name }}
-        value: {{ $env.value}}
-      {{- end }}
-    livenessProbe:
-      httpGet:
-        path: {{ .Values.containers.livenessProbe.http.healthCheck }}
-        port: {{ int .Values.containers.livenessProbe.http.port }}
-    readinessProbe:
-      httpGet:
-        path: {{ .Values.containers.readinessProbe.http.healthCheck }}
-        port: {{ .Values.containers.readinessProbe.http.port }}
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+          {{- range $env := .Values.containers.env }}
+          - name: {{ $env.name }}
+            value: {{ $env.value}}
+          {{- end }}
 ```
 * You can use helm template . to check the your template is working fine
 ## 05
