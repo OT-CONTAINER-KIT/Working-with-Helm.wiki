@@ -184,7 +184,7 @@ goweb-app       helmforce       1               2020-12-11 03:26:08.978639622 +0
 To delete specific chart version from the repository:
 
 ```bash
-$ helm s3 delete mysql-1.6.9.tgz <team_repo_name>
+$ helm s3 delete gowebapp --version 0.1.0 <team_repo_name>
 ```
 As always, both remote and local repo indexes updated automatically.
 
