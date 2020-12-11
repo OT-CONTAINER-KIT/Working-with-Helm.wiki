@@ -31,8 +31,8 @@ redis:
 
 containers:
   name: goweb-app
-  image: opstreedevops/ot-go-webapp-master
-  tag: "1.0-15"
+  image: opstreedevops/ot-go-webapp
+  tag: "v1"
 ```
 Update _gowebapp/templates/deployment.yaml_ with below content
 ```yaml
@@ -221,8 +221,8 @@ matchLabels:
   app.kubernetes.io/instance: goweb-app
 containers:
   name: goweb-app
-  image: opstreedevops/ot-go-webapp-master
-  tag: "1.0-15"
+  image: opstreedevops/ot-go-webapp
+  tag: "v1"
   livenessProbe:
     tcpSocket:
       port: 8080
@@ -286,3 +286,100 @@ spec:
 
 ```
 * You can use helm template . to check the your template is working fine
+
+## 04 
+
+values.yaml
+
+```bash
+mysql:
+  mysqlDatabase: employeedb
+  mysqlRootPassword: password
+  persistence:
+    enabled: false
+
+redis:
+  usePassword: false
+  cluster:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+labels:
+  app.kubernetes.io/name: app
+  app.kubernetes.io/instance: goweb-app
+  app.kubernetes.io/version: "1.16.0"
+matchLabels:
+  app.kubernetes.io/name: app
+  app.kubernetes.io/instance: goweb-app
+containers:
+  name: goweb-app
+  image: opstreedevops/ot-go-webapp
+  tag: "v1"
+  env:
+  - name: DB_URL
+    value: goweb-app-mysql
+  - name: DB_PORT
+    value: "3306"
+  - name: DB_USER
+    value: "root"
+  - name: DB_PASSWORD
+    value: password
+  - name: REDIS_HOST
+    value: "goweb-app-redis-headless"
+  - name: REDIS_PORT
+    value: "6379"
+  livenessProbe:
+    tcpSocket:
+      port: 8080
+  readinessProbe:
+    tcpSocket:
+      port: 8080
+```
+deployment.yaml
+
+```bash
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goweb-app
+  {{- if .Values.labels }}
+  labels:
+    {{- toYaml .Values.labels | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- toYaml .Values.matchLabels | nindent 6 }}
+  template:
+    metadata:
+      {{- if .Values.matchLabels }}
+      labels:
+        {{- toYaml .Values.matchLabels| nindent 8 }}
+      {{- end }}
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+          {{- range $env := .Values.containers.env }}
+          - name: {{ $env.name | quote }}
+            value: {{ $env.value | quote}}
+          {{- end }}
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+```
