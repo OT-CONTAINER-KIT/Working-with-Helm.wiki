@@ -98,7 +98,12 @@ containers:
     tcpSocket:
       port: 8080
 ```
-
+Validate your manifests by running below commands
+```bash
+$ helm upgrade sandy gowebapp
+$ helm upgrade sandy gowebapp --set containers.livenessProbe.enabled=false
+$ helm upgrade sandy gowebapp --set containers.readinessProbe.enabled=false
+```
 ## 02 
 
 Let's add with block to change scope of helm
