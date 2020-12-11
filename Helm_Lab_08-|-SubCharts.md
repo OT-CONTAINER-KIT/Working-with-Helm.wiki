@@ -84,7 +84,7 @@ spec:
 So you can validate the output by:-
 
 ```shell
-helm template gowebapp ./gowebapp
+helm template goweb-app ./gowebapp
 ```
 
 ## 02
@@ -146,5 +146,5 @@ spec:
 So you can validate the output by:-
 
 ```shell
-helm template gowebapp ./gowebapp
+helm template goweb-app ./gowebapp
 ```
