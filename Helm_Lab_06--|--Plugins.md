@@ -118,15 +118,15 @@ $ helm search repo <team_repo_name>
 No results found
 ```
 ## Package
-Crete package of your help Chart
+Crete package of your helm Chart
 ```bash
-$helm package gowebapp
-Successfully packaged chart and saved it to: /tmp/gowebapp-0.1.0.tgz
+$ helm package gowebapp/
+Successfully packaged chart and saved it to: /home/gowebapp-0.1.0.tgz
 ```
 ## Push
 Now you can push your own chart to this repo:
 ```bash
-$ helm s3 push /tmp/gowebapp-0.1.0.tgz <team_repo_name>
+$ helm s3 push /home/gowebapp-0.1.0.tgz <team_repo_name>
 ```
 On push, both remote and local repo indexes are automatically updated (that means you don't need to run ```helm repo update```).
 
@@ -134,10 +134,9 @@ Your pushed chart is available:
 
 ```bash
 $ helm search repo <team_repo_name>
-
-NAME          	CHART VERSION	APP VERSION	DESCRIPTION                                       
-sandy/gowebapp	0.1.0        	1.16.0     	A Helm chart for GoWebApp                         
-sandy/mysql   	1.6.9        	5.7.30     	DEPRECATED - Fast, reliable, scalable, and easy...
+                                   
+NAME                    CHART VERSION   APP VERSION     DESCRIPTION
+ethanhunt/gowebapp      0.1.0           1.16.0          A Helm chart for GoWebApp                      
 ```
 
 However, in some cases you want to replace existing chart version. To do so, add --force flag to a push command:
@@ -155,9 +154,7 @@ $ helm pull <team_repo_name>/gowebapp
 
 
 $ ls -lrt | grep goweb
-drwxr-xr-x  7 sandeeprawat  wheel       224 Dec  9 22:51 gowebapp2
-drwxr-xr-x  8 sandeeprawat  wheel       256 Dec 11 07:14 gowebapp
--rw-r--r--  1 sandeeprawat  staff      1289 Dec 11 08:31 gowebapp-0.1.0.tgz
+-rw-r--r--  1 staff staff      1289 Dec 11 08:31 gowebapp-0.1.0.tgz
 ```
 
 ## Install
@@ -165,18 +162,22 @@ drwxr-xr-x  8 sandeeprawat  wheel       256 Dec 11 07:14 gowebapp
 To install the shared chart
 
 ```bash
-$ helm install sandy sandy/gowebapp
-NAME: sandy
-LAST DEPLOYED: Fri Dec 11 08:33:38 2020
-NAMESPACE: sandy
+$ helm install goweb-app ethanhunt/gowebapp
+NAME: goweb-app
+LAST DEPLOYED: Fri Dec 11 03:26:08 2020
+NAMESPACE: helmforce
 STATUS: deployed
 REVISION: 1
-TEST SUITE: None
+NOTES:
+1. Get the application URL by running these commands:
+  export POD_NAME=$(kubectl get pods --namespace helmforce -l "app.kubernetes.io/name=gowebapp,app.kubernetes.io/instance=goweb-app" -o jsonpath="{.items[0].metadata.name}")
+  echo "Visit http://127.0.0.1:8080 to use your application"
+  kubectl --namespace helmforce port-forward $POD_NAME 8080:80
 
 $ helm ls
 
 NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
-mysql           helmforce       1               2020-12-11 02:40:55.267993978 +0000 UTC deployed        mysql-1.6.9     5.7.30
+goweb-app       helmforce       1               2020-12-11 03:26:08.978639622 +0000 UTC deployed        gowebapp-0.1.0  1.16.0
 ```
 ## Delete
 
