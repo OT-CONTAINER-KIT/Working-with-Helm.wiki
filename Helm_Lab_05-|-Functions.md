@@ -154,12 +154,13 @@ spec:
             value: "6379"
 {{- if .Values.containers.livenessProbe }}
       {{- with .Values.containers.livenessProbe }}
-        {{- toYaml . | nindent 10 }}
+        {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
+         readinessProbe:
 {{- if .Values.containers.readinessProbe }}
       {{- with .Values.containers.readinessProbe }}
-        {{- toYaml . | nindent 10 }}
+        {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
 ```
