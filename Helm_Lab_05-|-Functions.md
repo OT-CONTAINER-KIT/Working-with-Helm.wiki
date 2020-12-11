@@ -242,13 +242,13 @@ spec:
 {{- if .Values.containers.livenessProbe }}
           livenessProbe:
       {{- with .Values.containers.livenessProbe }}
-        {{- toYaml . | nindent 10 }}
+        {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
 {{- if .Values.containers.readinessProbe }}
           readinessProbe:
       {{- with .Values.containers.readinessProbe }}
-        {{- toYaml . | nindent 10 }}
+        {{- toYaml . | nindent 12 }}
       {{- end }}
 {{- end }}
 ```
