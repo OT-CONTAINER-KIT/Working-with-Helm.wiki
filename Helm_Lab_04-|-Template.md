@@ -182,12 +182,10 @@ containers:
   image: opstreedevops/ot-go-webapp-master
   tag: "1.0-15"
   livenessProbe:
-    http:
-      healthCheck: /
+    tcpSocket:
       port: 8080
   readinessProbe:
-    http:
-      healthCheck: /
+    tcpSocket:
       port: 8080
 ```
 * This is our template file which will fetch the data from values.yaml which includes labels and the templates uses if condition if we the labels are present or not  
@@ -200,30 +198,49 @@ metadata:
   labels:
     {{- toYaml .Values.labels | nindent 4 }}
   {{- end }}
-  namespace: default
 spec:
   replicas: 1
   selector:
     matchLabels:
       {{- toYaml .Values.matchLabels | nindent 6 }}
   template:
-    metadata: 
+    metadata:
       {{- if .Values.matchLabels }}
       labels:
         {{- toYaml .Values.matchLabels| nindent 8 }}
       {{- end }}
-  spec: 
-    containers: 
-    - name: {{ .Values.containers.name }}
-      image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
-    livenessProbe:
-      httpGet:
-        path: {{ .Values.containers.livenessProbe.http.healthCheck }}
-        port: {{ int .Values.containers.livenessProbe.http.port }}
-    readinessProbe:
-      httpGet:
-        path: {{ .Values.containers.readinessProbe.http.healthCheck }}
-        port: {{ .Values.containers.readinessProbe.http.port }}
+    spec:
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+          - name: DB_URL
+            value: goweb-app-mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: password
+          - name: REDIS_HOST
+            value: "goweb-app-redis-headless"
+          - name: REDIS_PORT
+            value: "6379"
 ```
 * You can use helm template . to check the your template is working fine
 ## 04
