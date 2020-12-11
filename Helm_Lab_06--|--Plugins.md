@@ -2,7 +2,7 @@
 
 <p> In this section of the lab, we'll discuss about helm plugins. And briefly would be taking consideration of S3 and Diff plugin. </p>
 
-**To get going, let's take a brief look at a Helm chart.**
+**To get going, let's take a brief look at a Helm pulgin.**
 
 ## Introduction about Helm Plugin
 
@@ -31,21 +31,22 @@ The Helm plugin that provides s3 protocol support. This allows you to have priva
 ## Prerequisites
 
 * AWS CLI 
-
+For the latest version of the AWS CLI, use the following command block:
 ```bash
-$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-$ unzip awscliv2.zip
-$ sudo ./aws/install -i /usr/local/aws-cli -b /usr/local/bin
+$ curl "https://awscli.amazonaws.com/AWSCLIV2.pkg" -o "AWSCLIV2.pkg"
+$ sudo installer -pkg AWSCLIV2.pkg -target /
 $ aws --version
 ```
-After this here we providing you all with a bucket named ```helmbucket69.``` So that the work can go hassle free with out involving in creating bucket.
+[AWS CLI Installation Reference Link](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-mac.html)
+
+After this here we are providing you all with a bucket named ```helmbucket69``` So that you don't have to create bucket for yourself.
 
 We need to configure AWS CLi to communicate with AWS account to perform our lab and play with ```helm-s3``` plugin
 
 ```bash
 $ aws configure
-AWS Access Key ID: AKIAZY6K2MY5OB2BLMLB
-AWS Secret Access Key: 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
+AWS Access Key ID: XXXXXXXXXXXXXX
+AWS Secret Access Key: XXXXXXXXXXXXXX
 Default region name: ap-south-1
 Default output format: json
 ```
