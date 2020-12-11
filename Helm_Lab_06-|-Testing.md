@@ -27,7 +27,7 @@ $ helm pull bitnami/wordpress
 ```
 In wordpress/templates/tests/test-mariadb-connection.yaml, add below content to try test:-
 
-```bash
+```yaml
 {{- if .Values.mariadb.enabled }}
 apiVersion: v1
 kind: Pod
