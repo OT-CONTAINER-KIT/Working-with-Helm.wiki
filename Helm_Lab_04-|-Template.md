@@ -162,7 +162,7 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 
 Update your release with a new name to your container
 ```bash
-helm upgrade sandy gowebapp --set containers.livenessProbe.http.healthCheck=/healthy
+helm upgrade sandy gowebapp --set containers.livenessProbe.tcpSocket.port=8080
 ```
 Validate the pod details by running _kubectl describe pod <pod name>_ command. 
 
