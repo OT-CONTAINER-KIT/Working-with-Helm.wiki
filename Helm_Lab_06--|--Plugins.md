@@ -145,6 +145,34 @@ However, in some cases you want to replace existing chart version. To do so, add
 ```bash
 helm s3 push --force mysql-1.6.9.tgz <taem_repo_name>
 ```
+
+## Pull
+
+To pull the chart in local system to run:
+
+```bash
+$ helm pull <team_repo_name>/mysql
+
+Used: $ helm pull ethanhunt/mysql
+
+$ ls
+app  aws  deepak  gitlab-runner  mysql-1.6.9.tgz
+```
+
+## Run
+
+To run downloaded chart
+
+```bash
+$ tar -xvzf mysql-1.6.9.tgz # Untar file will be unpacked as mysql
+ 
+$ helm install mysql mysql
+
+$ helm ls
+
+NAME            NAMESPACE       REVISION        UPDATED                                 STATUS          CHART           APP VERSION
+mysql           helmforce       1               2020-12-11 02:40:55.267993978 +0000 UTC deployed        mysql-1.6.9     5.7.30
+```
 ## Delete
 
 To delete specific chart version from the repository:
