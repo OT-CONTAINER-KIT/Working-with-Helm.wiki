@@ -15,6 +15,20 @@ Let's start with a very straight forward operation by updating our helm chart to
 
 Update _gowebapp/values.yaml_ with below content
 ```yaml
+mysql:
+  mysqlDatabase: employeedb
+  mysqlRootPassword: password
+  persistence:
+    enabled: false
+
+redis:
+  usePassword: false
+  cluster:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
 containers:
   name: goweb-app
   image: opstreedevops/ot-go-webapp-master
@@ -85,6 +99,20 @@ In this section we will add Probes capability in our chart
 
 Update gowebapp/values.yaml with below content
 ```yaml
+mysql:
+  mysqlDatabase: employeedb
+  mysqlRootPassword: password
+  persistence:
+    enabled: false
+
+redis:
+  usePassword: false
+  cluster:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
 containers:
   name: gowebapp
   image: opstreedevops/ot-go-webapp-master
@@ -170,6 +198,20 @@ Validate the pod details by running _kubectl describe pod <pod name>_ command.
 ## 03
 * In the example we will giving labels in the values.yaml
 ```yaml
+mysql:
+  mysqlDatabase: employeedb
+  mysqlRootPassword: password
+  persistence:
+    enabled: false
+
+redis:
+  usePassword: false
+  cluster:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
 labels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
@@ -246,6 +288,20 @@ spec:
 ## 04
 * In this example we will be passing multiple ports in the container using loop
 ```yaml
+mysql:
+  mysqlDatabase: employeedb
+  mysqlRootPassword: password
+  persistence:
+    enabled: false
+
+redis:
+  usePassword: false
+  cluster:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
 labels:
   app.kubernetes.io/name: app
   app.kubernetes.io/instance: goweb-app
