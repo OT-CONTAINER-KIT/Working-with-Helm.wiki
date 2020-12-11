@@ -2,37 +2,38 @@
 ## Helm Lab 04
 ## Purpose
 <p> The Purpose of this lab is to give the understanding of templating in helm </p>
+Till now the gowebapp helm chart was completely hardcoded or static in nature in this Lab we will be making it dynamic in nature i.e while creating the release of the helm chart end-user can change the behaviour of workload in terms of:
+* Containers
+* Containers Probes
+* Labels
 
-### Preliminary
-* Please work in a group
-* We will let a fun service decide your team name: http://creativityforyou.com/combomaker.html
-* Select a leader of your group, they will need a public Github account and generate a token
-* The leader should provide a token to the administrator, via virtual chat, slack, or email
-### Guide
-* This is the sample values.yaml file from where we will be passing the data to the helm template
+## 01
+Let's start with a very straight forward operation by updating our helm chart to give an option to modify container detail such as 
+* Container Name
+* Container image
+* Container tag
 
+Update _gowebapp/values.yaml_ with below content
 ```yaml
 containers:
   name: goweb-app
   image: opstreedevops/ot-go-webapp-master
   tag: "1.0-15"
 ```
-## 01
-* This is our template file which will fetch the data from values.yaml
+Update _gowebapp/templates/deployment.yaml_ with below content
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: goweb-app
-  lables:
+  labels:
     app.kubernetes.io/name: app
     app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
-  namespace: default
 spec:
   replicas: 1
   selector:
-    matchLabeles:
+    matchLabels:
       app.kubernetes.io/name: app
       app.kubernetes.io/instance: goweb-app
   template:
@@ -40,12 +41,27 @@ spec:
       labels:
         app.kubernetes.io/name: app
         app.kubernetes.io/instance: goweb-app
-  spec: 
-    containers: 
-    - name: {{ .Values.containers.name }}
-      image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+    spec: 
+      containers: 
+      - name: {{ .Values.containers.name }}
+        image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
 ```
-* You can use helm template . to check the your template is working fine
+Validate the manifest content by running helm template command
+```bash
+$ helm template gowebapp
+```
+Update your release with the updated helm chart
+```bash
+helm upgrade sandy gowebapp
+``` 
+Validate the pod details by running _kubectl describe pod <pod name>_ command. 
+
+Update your release with a new name to your container
+```bash
+helm upgrade sandy gowebapp --set containers.name=sandy
+``` 
+Validate the pod details by running _kubectl describe pod <pod name>_ command 
+
 ## 02
 * In the example we will giving Liveness Probe and ReadinessProbe data to be used in template
 ```yaml
