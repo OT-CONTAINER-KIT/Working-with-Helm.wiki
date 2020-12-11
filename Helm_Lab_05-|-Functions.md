@@ -52,14 +52,14 @@ spec:
             value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
-{{- if .Values.livenessProbe.enabled }}
+{{- if .Values.containers.livenessProbe.enabled }}
           livenessProbe:
             tcpSocket:
               port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
             initialDelaySeconds: 5
             periodSeconds: 5
 {{- end }}
-{{- if .Values.readinessProbe.enabled }}
+{{- if .Values.containers.readinessProbe.enabled }}
           readinessProbe:
             tcpSocket:
               port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
@@ -147,13 +147,13 @@ spec:
             value: "goweb-app-redis-headless"
           - name: REDIS_PORT
             value: "6379"
-{{- if .Values.livenessProbe }}
-      {{- with .Values.livenessProbe.definition }}
+{{- if .Values.containers.livenessProbe }}
+      {{- with .Values.containers.livenessProbe }}
         {{- toYaml . | nindent 10 }}
       {{- end }}
 {{- end }}
-{{- if .Values.readinessProbe }}
-      {{- with .Values.readinessProbe.definition }}
+{{- if .Values.containers.readinessProbe }}
+      {{- with .Values.containers.readinessProbe }}
         {{- toYaml . | nindent 10 }}
       {{- end }}
 {{- end }}
