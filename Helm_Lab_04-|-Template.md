@@ -63,7 +63,9 @@ helm upgrade sandy gowebapp --set containers.name=sandy
 Validate the pod details by running _kubectl describe pod <pod name>_ command 
 
 ## 02
-* In the example we will giving Liveness Probe and ReadinessProbe data to be used in template
+In this section we will add Probes capability in our chart
+
+Update gowebapp/values.yaml with below content
 ```yaml
 containers:
   name: goweb-app
@@ -78,21 +80,20 @@ containers:
       healthCheck: /
       port: 8080
 ```
-* This is our template file which will fetch the data from values.yaml which includes container specifications livenessprobe and readinessprobe
+Update gowebapp/templates/deployment.yaml with below content
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: goweb-app
-  lables:
+  labels:
     app.kubernetes.io/name: app
     app.kubernetes.io/instance: goweb-app
     app.kubernetes.io/version: "1.16.0"
-  namespace: default
 spec:
   replicas: 1
   selector:
-    matchLabeles:
+    matchLabels:
       app.kubernetes.io/name: app
       app.kubernetes.io/instance: goweb-app
   template:
@@ -100,20 +101,36 @@ spec:
       labels:
         app.kubernetes.io/name: app
         app.kubernetes.io/instance: goweb-app
-  spec:
-    containers: 
-    - name: {{ .Values.containers.name }}
-      image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
-    livenessProbe:
-      httpGet:
-        path: {{ .Values.containers.livenessProbe.http.healthCheck }}
-        port: {{ int .Values.containers.livenessProbe.http.port }}
-    readinessProbe:
-      httpGet:
-        path: {{ .Values.containers.readinessProbe.http.healthCheck }}
-        port: {{ .Values.containers.readinessProbe.http.port }}
+    spec:
+      containers: 
+      - name: {{ .Values.containers.name }}
+        image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+        livenessProbe:
+          httpGet:
+            path: {{ .Values.containers.livenessProbe.http.healthCheck }}
+            port: {{ int .Values.containers.livenessProbe.http.port }}
+        readinessProbe:
+          httpGet:
+            path: {{ .Values.containers.readinessProbe.http.healthCheck }}
+            port: {{ .Values.containers.readinessProbe.http.port }}
 ```
-* You can use helm template . to check the your template is working fine
+Validate the manifest content by running helm template command
+```bash
+$ helm template gowebapp
+```
+Update your release with the updated helm chart
+```bash
+helm upgrade sandy gowebapp
+``` 
+Validate the pod details by running _kubectl describe pod <pod name>_ command. 
+
+Update your release with a new name to your container
+```bash
+helm upgrade sandy gowebapp --set containers.livenessProbe.http.healthCheck=/healthy
+```
+Validate the pod details by running _kubectl describe pod <pod name>_ command. 
+
+
 ## 03
 * In the example we will giving labels in the values.yaml
 ```yaml
