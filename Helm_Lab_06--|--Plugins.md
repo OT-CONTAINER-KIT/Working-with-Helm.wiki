@@ -58,7 +58,11 @@ Default output format: json
 The installation itself is simple as:
 
 ```bash
-helm plugin install https://github.com/hypnoglow/helm-s3.git <--version 0.10.0> # If required version flag can be used
+$ helm plugin install https://github.com/hypnoglow/helm-s3.git <--version 0.10.0> # If required version flag can be used
+
+$ helm plugin list
+NAME    VERSION DESCRIPTION
+s3      0.10.0  The plugin allows to use s3 protocol to upload, fetch charts and to work with repositori...
 ```
 To use the plugin, you do not need any special dependencies. Or the installer can download versioned release with prebuilt binary from [github releases.](https://github.com/hypnoglow/helm-s3/releases)
 
