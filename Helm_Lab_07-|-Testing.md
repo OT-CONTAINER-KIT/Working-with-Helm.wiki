@@ -41,5 +41,5 @@ spec:
 Once the changes are done test it by:-
 
 ```shell
-helm test gowebapp --namesapce <team_namespace>
+helm test gowebapp 
 ```
