@@ -72,7 +72,7 @@ To run:-
 $ helm install my-app wordpress
 
 
-$ helm test my-app
+$ helm test my-app  # Note Application will take time to get deployed , so wait for a minute for a successful test output. 
 
 Pod my-app-credentials-test pending
 Pod my-app-credentials-test succeeded
