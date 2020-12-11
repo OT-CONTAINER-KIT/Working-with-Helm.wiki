@@ -41,5 +41,6 @@ spec:
 Once the changes are done test it by:-
 
 ```shell
-helm test gowebapp 
+$ helm upgrade sandy gowebapp
+$ helm test gowebapp 
 ```
