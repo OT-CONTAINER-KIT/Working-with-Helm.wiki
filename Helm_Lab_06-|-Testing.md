@@ -18,17 +18,84 @@ Example tests:
 * Assert that your services are up and correctly load balancing
 * etc.
 ```
-**For our chart, In gowebapp/templates/tests/test-connection.yaml, update with below content to try:**
+Here is an example of a helm test pod definition in the bitnami wordpress chart. If you download a copy of the chart, you can look at the files locally:
 
 ```bash
+$ helm repo add bitnami https://charts.bitnami.com/bitnami
 
+$ helm pull bitnami/wordpress
 ```
+In wordpress/templates/tests/test-mariadb-connection.yaml, add below content to try test:-
 
+```bash
+{{- if .Values.mariadb.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ .Release.Name }}-credentials-test"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: {{ .Release.Name }}-credentials-test
+      image: {{ template "wordpress.image" . }}
+      imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
+      {{- if .Values.securityContext.enabled }}
+      securityContext:
+        runAsUser: {{ .Values.securityContext.runAsUser }}
+      {{- end }}
+      env:
+        - name: MARIADB_HOST
+          value: {{ template "mariadb.fullname" . }}
+        - name: MARIADB_PORT
+          value: "3306"
+        - name: WORDPRESS_DATABASE_NAME
+          value: {{ default "" .Values.mariadb.db.name | quote }}
+        - name: WORDPRESS_DATABASE_USER
+          value: {{ default "" .Values.mariadb.db.user | quote }}
+        - name: WORDPRESS_DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ template "mariadb.fullname" . }}
+              key: mariadb-password
+      command:
+        - /bin/bash
+        - -ec
+        - |
+          mysql --host=$MARIADB_HOST --port=$MARIADB_PORT --user=$WORDPRESS_DATABASE_USER --password=$WORDPRESS_DATABASE_PASSWORD
+  restartPolicy: Never
+{{- end }}
+```
 To run:-
 
 ```bash
-$ helm upgrade goweb-app gowebapp
+$ helm install my-app wordpress
 
 
-$ helm test goweb-app
+$ helm test my-app
+
+Pod my-app-credentials-test pending
+Pod my-app-credentials-test succeeded
+NAME: my-app
+LAST DEPLOYED: Fri Dec 11 05:51:42 2020
+NAMESPACE: ethanhunt
+STATUS: deployed
+REVISION: 1
+TEST SUITE:     my-app-credentials-test
+Last Started:   Fri Dec 11 05:53:29 2020
+Last Completed: Fri Dec 11 05:53:31 2020
+Phase:          Succeeded
+NOTES:
+** Please be patient while the chart is being deployed **
+
+Your WordPress site can be accessed through the following DNS name from within your cluster:
+
+    my-app-wordpress.ethanhunt.svc.cluster.local (port 80)
+
 ```
+
+**Notes**
+
+* You can define as many tests as you would like in a single yaml file or spread across several yaml files in the ```templates/tests``` directory.
+
+**Keep Testing !!**
