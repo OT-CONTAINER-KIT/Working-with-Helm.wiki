@@ -237,7 +237,7 @@ spec:
           env:
 {{- range $key, $value := .Values.containers.envVar }}
           - name: {{ $key }}
-            value: {{ $value }}
+            value: {{ $value | quote }}
 {{- end }}
 {{- if .Values.containers.livenessProbe }}
           livenessProbe:
