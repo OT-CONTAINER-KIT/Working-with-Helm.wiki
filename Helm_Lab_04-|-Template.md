@@ -86,16 +86,14 @@ In this section we will add Probes capability in our chart
 Update gowebapp/values.yaml with below content
 ```yaml
 containers:
-  name: goweb-app
+  name: gowebapp
   image: opstreedevops/ot-go-webapp-master
   tag: "1.0-15"
   livenessProbe:
-    http:
-      healthCheck: /health
+    tcpSocket:
       port: 8080
   readinessProbe:
-    http:
-      healthCheck: /health
+    tcpSocket:
       port: 8080
 ```
 Update gowebapp/templates/deployment.yaml with below content
@@ -115,22 +113,42 @@ spec:
       app.kubernetes.io/name: app
       app.kubernetes.io/instance: goweb-app
   template:
-    metadata: 
+    metadata:
       labels:
         app.kubernetes.io/name: app
         app.kubernetes.io/instance: goweb-app
     spec:
-      containers: 
-      - name: {{ .Values.containers.name }}
-        image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
-        livenessProbe:
-          httpGet:
-            path: {{ .Values.containers.livenessProbe.http.healthCheck }}
-            port: {{ int .Values.containers.livenessProbe.http.port }}
-        readinessProbe:
-          httpGet:
-            path: {{ .Values.containers.readinessProbe.http.healthCheck }}
-            port: {{ .Values.containers.readinessProbe.http.port }}
+      containers:
+        - name: {{ .Values.containers.name }}
+          image: "{{ .Values.containers.image }}:{{ .Values.containers.tag }}"
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.livenessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: {{ int .Values.containers.readinessProbe.tcpSocket.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          ports:
+          - name: http
+            containerPort: 8080
+            protocol: TCP
+          env:
+          - name: DB_URL
+            value: goweb-app-mysql
+          - name: DB_PORT
+            value: "3306"
+          - name: DB_USER
+            value: "root"
+          - name: DB_PASSWORD
+            value: password
+          - name: REDIS_HOST
+            value: "goweb-app-redis-headless"
+          - name: REDIS_PORT
+            value: "6379"
 ```
 Validate the manifest content by running helm template command
 ```bash
